@@ -1,6 +1,5 @@
 "use client";
 
-import Image from "next/image";
 import { useState } from "react";
 import { FaArrowRight } from "react-icons/fa6";
 import { appointmentFormSchema } from "@drkumar/shared";
@@ -82,16 +81,19 @@ export default function Appointment({ gapAbove = 31, gapBelow = 23 }: { gapAbove
           </form>
         </div>
 
-        <a
+        <div
           data-reveal="right"
-          href={clinic.mapsUrl}
-          target="_blank"
-          rel="noopener noreferrer"
-          aria-label="Open Dr. Kumar's clinic location in Google Maps"
-          className="block h-[320px] overflow-hidden rounded-[16px] border-4 border-white bg-white shadow-[0_0_4px_rgba(0,0,0,0.25)] sm:h-[380px] lg:h-[438px]"
+          className="h-[320px] overflow-hidden rounded-[16px] border-4 border-white bg-white shadow-[0_0_4px_rgba(0,0,0,0.25)] sm:h-[380px] lg:h-[438px]"
         >
-          <Image src="/images/map.webp" alt="Map showing Dr. Kumar's Skin & Hair Transplant Center, Kondapur, Hyderabad" width={598} height={438} className="h-full w-full object-cover object-left" />
-        </a>
+          <iframe
+            src={clinic.mapsEmbedUrl}
+            title="Dr. Kumar's Skin & Hair Transplant Center Location Map"
+            className="h-full w-full border-0"
+            loading="lazy"
+            referrerPolicy="no-referrer-when-downgrade"
+            allowFullScreen
+          />
+        </div>
       </div>
     </section>
   );

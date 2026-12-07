@@ -7,6 +7,8 @@ export const clinic = {
   address:
     "Dr. Kumar’s Skin and Hair Transplantation Center, Above Ratnadeep Super Market, 301, K1 Promo Building, Kondapur, Hyderabad, Telangana 500084",
   mapsUrl: "https://www.google.com/maps/search/?api=1&query=Dr.+Kumar%27s+Skin+%26+Hair+Transplant+Center+Kondapur+Hyderabad",
+  mapsEmbedUrl:
+    "https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3805.916854175124!2d78.3675292!3d17.4636879!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3bcb9144c830076f%3A0x1123ad95a3ccd20!2sDr.%20Kumar%E2%80%99s%20Skin%20%26%20Hair%20Transplant%20Center!5e0!3m2!1sen!2sin!4v1700000000000!5m2!1sen!2sin",
   social: [
     { label: "X (Twitter)", href: "https://x.com", icon: "x" },
     { label: "Facebook", href: "https://facebook.com", icon: "facebook" },

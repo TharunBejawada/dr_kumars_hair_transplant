@@ -25,6 +25,7 @@ const RESERVED_ROUTES = new Set([
   "admin",
   "api",
   "blogs",
+  "contact-us",
   "department",
   "service",
   "services",

@@ -323,12 +323,14 @@ export default function Header({ initialTreatments }: HeaderProps) {
 
             {/* 9. Contact Us */}
             <li className="py-[11px]">
-              <ScrollLink
-                href={link("#contact")}
+              <Link
+                href="/contact-us"
+                target="_blank"
+                rel="noopener noreferrer"
                 className="relative inline-block text-[16px] xl:text-[17px] font-medium leading-[27px] after:absolute after:inset-x-0 after:-bottom-[3px] after:h-[2px] after:origin-left after:scale-x-0 after:bg-white after:transition-transform after:duration-300 hover:after:scale-x-100"
               >
                 Contact Us
-              </ScrollLink>
+              </Link>
             </li>
           </ul>
         </div>
@@ -465,13 +467,15 @@ export default function Header({ initialTreatments }: HeaderProps) {
               </ScrollLink>
             </li>
             <li>
-              <ScrollLink
-                href={link("#contact")}
-                onNavigate={() => setOpen(false)}
+              <Link
+                href="/contact-us"
+                target="_blank"
+                rel="noopener noreferrer"
+                onClick={() => setOpen(false)}
                 className="block py-2.5 text-[16px] font-medium text-white"
               >
                 Contact Us
-              </ScrollLink>
+              </Link>
             </li>
           </ul>
         )}
