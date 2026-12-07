@@ -113,7 +113,11 @@ export default function Treatments({ dynamicTreatments }: TreatmentsProps) {
       </div>
 
       {displayItems.length > 0 ? (
-        <ul ref={gridRef} data-stagger className="mt-[36px] flex flex-wrap justify-center gap-x-5 gap-y-10 lg:justify-between">
+        <ul
+          ref={gridRef}
+          data-stagger
+          className="mx-auto mt-[36px] grid max-w-[900px] grid-cols-1 justify-items-center gap-x-8 gap-y-10 sm:grid-cols-2 lg:grid-cols-3"
+        >
           {displayItems.map((item, i) => (
             <li key={`${active}-${item.href}`} data-reveal="up" className="group w-[215px] text-center">
               <a
@@ -148,8 +152,8 @@ export default function Treatments({ dynamicTreatments }: TreatmentsProps) {
           ))}
         </ul>
       ) : loading ? (
-        <div className="mt-[36px] flex flex-wrap justify-center gap-x-5 gap-y-10 lg:justify-between">
-          {[0, 1, 2, 3, 4].map((idx) => (
+        <div className="mx-auto mt-[36px] grid max-w-[900px] grid-cols-1 justify-items-center gap-x-8 gap-y-10 sm:grid-cols-2 lg:grid-cols-3">
+          {[0, 1, 2].map((idx) => (
             <div key={idx} className="w-[215px] text-center">
               <div className="h-[307px] w-[215px] animate-pulse rounded-[120px] bg-gray-200/80" />
               <div className="mx-auto mt-[38px] h-5 w-32 animate-pulse rounded bg-gray-200/80" />
