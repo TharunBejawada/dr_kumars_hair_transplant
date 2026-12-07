@@ -17,18 +17,25 @@ export default function FloatingContact() {
         </a>
       </div>
 
-      {/* Mobile bottom centered circular Call icon only (with hover animation) */}
-      <div className="pointer-events-none fixed inset-x-0 bottom-4 z-40 flex justify-center sm:hidden">
+      {/* Mobile bottom sticky WhatsApp & Call buttons matching desktop side sticky design */}
+      <div className="fixed inset-x-0 bottom-0 z-40 grid grid-cols-2 divide-x divide-white/25 bg-[#0f8a80] text-white shadow-[0_-4px_16px_rgba(0,0,0,0.16)] sm:hidden">
+        <a
+          href={clinic.whatsappHref}
+          target="_blank"
+          rel="noopener noreferrer"
+          aria-label="Chat on WhatsApp"
+          className="flex h-[54px] items-center justify-center gap-2.5 transition-colors duration-300 hover:bg-brand-3 active:bg-brand-3"
+        >
+          <FaWhatsapp className="size-[24px]" />
+          <span className="text-[15px] font-semibold">WhatsApp</span>
+        </a>
         <a
           href={clinic.phoneHref}
           aria-label={`Call ${clinic.phone}`}
-          className="group pointer-events-auto relative flex size-[62px] items-center justify-center rounded-full border-[3px] border-brand bg-gradient-to-br from-teal-400 to-brand-2 text-white shadow-[0_8px_24px_rgba(11,147,136,0.45)] ring-4 ring-white transition-all duration-300 hover:-translate-y-1 hover:scale-110 hover:shadow-[0_12px_30px_rgba(11,147,136,0.65)] active:scale-95"
+          className="flex h-[54px] items-center justify-center gap-2.5 transition-colors duration-300 hover:bg-brand-3 active:bg-brand-3"
         >
-          <span
-            aria-hidden="true"
-            className="absolute inset-0 rounded-full bg-teal-300/35 opacity-0 transition-opacity duration-300 group-hover:animate-ping group-hover:opacity-100"
-          />
-          <FaPhone className="relative size-[24px] -scale-x-100 transition-transform duration-300 group-hover:rotate-12 group-hover:scale-110" />
+          <FaPhone className="size-[20px] -scale-x-100" />
+          <span className="text-[15px] font-semibold">Call Us</span>
         </a>
       </div>
     </>

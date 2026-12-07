@@ -117,15 +117,19 @@ export default function Treatments({ dynamicTreatments }: TreatmentsProps) {
         <ul
           ref={gridRef}
           data-stagger
-          className="mx-auto mt-[36px] grid max-w-[900px] grid-cols-1 justify-items-center gap-x-8 gap-y-10 sm:grid-cols-2 lg:grid-cols-3"
+          className="mt-[36px] flex flex-wrap justify-center gap-x-4 gap-y-10 sm:gap-x-6 lg:flex-nowrap lg:justify-between lg:gap-x-5"
         >
           {displayItems.map((item, i) => (
-            <li key={`${active}-${item.href}`} data-reveal="up" className="group w-[215px] text-center">
+            <li
+              key={`${active}-${item.href}`}
+              data-reveal="up"
+              className="group w-[calc(50%-8px)] max-w-[215px] text-center sm:w-[calc(50%-12px)] lg:w-[215px]"
+            >
               <a
                 href={item.href}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="relative block h-[307px] w-[215px] cursor-pointer"
+                className="relative block aspect-[215/307] w-full cursor-pointer lg:h-[307px] lg:w-[215px]"
                 aria-label={`Explore ${item.name}`}
               >
                 {item.image ? (
@@ -136,7 +140,7 @@ export default function Treatments({ dynamicTreatments }: TreatmentsProps) {
                     className="h-full w-full object-cover rounded-[120px] transition-transform duration-500 group-hover:scale-[1.03]"
                   />
                 ) : (
-                  <div className="flex h-full w-full items-center justify-center rounded-[120px] bg-gradient-to-b from-brand-light/60 to-brand-2 p-6 text-[20px] font-semibold text-white transition-transform duration-500 group-hover:scale-[1.03]">
+                  <div className="flex h-full w-full items-center justify-center rounded-[120px] bg-gradient-to-b from-brand-light/60 to-brand-2 p-6 text-[18px] sm:text-[20px] font-semibold text-white transition-transform duration-500 group-hover:scale-[1.03]">
                     {item.name}
                   </div>
                 )}
@@ -148,15 +152,15 @@ export default function Treatments({ dynamicTreatments }: TreatmentsProps) {
                   <FaArrowRight className="size-[16px]" />
                 </span>
               </a>
-              <p className="mt-[38px] text-[16px] leading-[25px] font-medium text-gray-800">{item.name}</p>
+              <p className="mt-[38px] text-[15px] sm:text-[16px] leading-[25px] font-medium text-gray-800">{item.name}</p>
             </li>
           ))}
         </ul>
       ) : loading ? (
-        <div className="mx-auto mt-[36px] grid max-w-[900px] grid-cols-1 justify-items-center gap-x-8 gap-y-10 sm:grid-cols-2 lg:grid-cols-3">
-          {[0, 1, 2].map((idx) => (
-            <div key={idx} className="w-[215px] text-center">
-              <div className="h-[307px] w-[215px] animate-pulse rounded-[120px] bg-gray-200/80" />
+        <div className="mt-[36px] flex flex-wrap justify-center gap-x-4 gap-y-10 sm:gap-x-6 lg:flex-nowrap lg:justify-between lg:gap-x-5">
+          {[0, 1, 2, 3, 4].map((idx) => (
+            <div key={idx} className="w-[calc(50%-8px)] max-w-[215px] text-center sm:w-[calc(50%-12px)] lg:w-[215px]">
+              <div className="aspect-[215/307] w-full animate-pulse rounded-[120px] bg-gray-200/80 lg:h-[307px] lg:w-[215px]" />
               <div className="mx-auto mt-[38px] h-5 w-32 animate-pulse rounded bg-gray-200/80" />
             </div>
           ))}

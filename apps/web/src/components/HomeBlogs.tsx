@@ -1,21 +1,39 @@
 import Link from "next/link";
 import type { BlogCard } from "./BlogsExplorer";
 
-export default function HomeBlogs({ blogs }: { blogs: BlogCard[] }) {
+interface HomeBlogsProps {
+  blogs: BlogCard[];
+  title?: string;
+  subtitle?: string;
+  viewAllHref?: string;
+  viewAllLabel?: string;
+  sectionClassName?: string;
+}
+
+export default function HomeBlogs({
+  blogs,
+  title = "Latest Blogs",
+  subtitle = "Stay informed with expert dermatology, hair restoration, and skin care insights from Dr. Ashok Kumar.",
+  viewAllHref = "/blogs",
+  viewAllLabel = "View All Blogs",
+  sectionClassName = "mx-auto max-w-[1440px] px-5 pt-14 md:px-8 lg:pt-[57px] xl:px-[110px]",
+}: HomeBlogsProps) {
   if (!blogs || blogs.length === 0) return null;
 
   return (
-    <section id="blogs" className="mx-auto max-w-[1440px] px-5 pt-14 md:px-8 lg:pt-[57px] xl:px-[110px]">
+    <section id="blogs" className={sectionClassName}>
       <div className="text-center">
         <h2
           data-reveal="scale"
-          className="mx-auto flex h-[42px] w-[269px] items-center justify-center rounded-[5px] bg-brand-2 text-[22px] font-semibold tracking-[0.3px] text-white md:text-[26px]"
+          className="mx-auto inline-flex min-h-[42px] min-w-[269px] items-center justify-center rounded-[5px] bg-brand-2 px-6 py-1.5 text-[22px] font-semibold tracking-[0.3px] text-white md:text-[26px]"
         >
-          Latest Blogs
+          {title}
         </h2>
-        <p data-reveal="up" className="mx-auto mt-[14px] max-w-[900px] text-[15px] leading-[25px] md:text-[16px]">
-          Stay informed with expert dermatology, hair restoration, and skin care insights from Dr. Ashok Kumar.
-        </p>
+        {subtitle && (
+          <p data-reveal="up" className="mx-auto mt-[14px] max-w-[900px] text-[15px] leading-[25px] md:text-[16px]">
+            {subtitle}
+          </p>
+        )}
       </div>
 
       <ul data-stagger className="mt-9 grid gap-7 sm:grid-cols-2 lg:grid-cols-3">
@@ -42,16 +60,10 @@ export default function HomeBlogs({ blogs }: { blogs: BlogCard[] }) {
                 )}
               </div>
               <div className="p-5">
-                {b.categories[0] && (
-                  <span className="rounded-full bg-brand/10 px-3 py-0.5 text-[12px] font-semibold text-brand">
-                    {b.categories[0]}
-                  </span>
-                )}
-                <h3 className="mt-3 text-[18px] font-semibold leading-[26px] text-gray-900 group-hover:text-brand transition-colors">
+                <h3 className="text-[18px] font-semibold leading-[26px] text-gray-900 group-hover:text-brand transition-colors">
                   {b.title}
                 </h3>
                 {b.excerpt && <p className="mt-2 text-[14px] leading-[22px] text-gray-600 line-clamp-3">{b.excerpt}</p>}
-                <p className="mt-4 text-[13px] text-gray-500">{[b.date, b.author].filter(Boolean).join(" · ")}</p>
               </div>
             </Link>
           </li>
@@ -60,13 +72,13 @@ export default function HomeBlogs({ blogs }: { blogs: BlogCard[] }) {
 
       <div className="mt-10 text-center">
         <Link
-          href="/blogs"
+          href={viewAllHref}
           target="_blank"
           rel="noopener noreferrer"
           data-reveal="up"
           className="inline-flex h-[40px] items-center justify-center rounded-[5px] bg-brand-2 px-[28px] text-[18px] font-semibold text-white transition-all duration-300 hover:-translate-y-0.5 hover:bg-brand hover:shadow-lg"
         >
-          View All Blogs
+          {viewAllLabel}
         </Link>
       </div>
     </section>

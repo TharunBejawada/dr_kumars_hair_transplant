@@ -9,11 +9,14 @@ import ServiceAssessmentSectionView from "@/components/services/ServiceAssessmen
 import ServiceDoctorSectionView from "@/components/services/ServiceDoctorSection";
 import ServiceContentSectionsView from "@/components/services/ServiceContentSections";
 import ServiceFaqSectionView from "@/components/services/ServiceFaqSection";
+import HomeBlogs from "@/components/HomeBlogs";
 import Appointment from "@/components/Appointment";
+import type { BlogCard } from "@/components/BlogsExplorer";
 import { getServicePageBySlug } from "@/lib/db/services";
 import { listTreatments } from "@/lib/db/treatments";
-import { isServicePageLive, isTreatmentLive, serviceCategories } from "@drkumar/shared";
-import { siteUrl } from "@/lib/blog-utils";
+import { listLiveBlogs } from "@/lib/db/blogs";
+import { isServicePageLive, isTreatmentLive, serviceCategories, type Blog } from "@drkumar/shared";
+import { displayDate, excerpt, siteUrl } from "@/lib/blog-utils";
 import { clinic } from "@/lib/content";
 
 export const dynamic = "force-dynamic";
@@ -82,6 +85,20 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   };
 }
 
+function matchesDepartmentBlog(blog: Blog, serviceCategory: string, catLabel?: string): boolean {
+  const cats = (blog.categories || []).map((c) => c.toLowerCase());
+  if (cats.length === 0) return false;
+  const keywordsByCategory: Record<string, string[]> = {
+    hair: ["hair", "transplant", "prp", "gfc", "bald", "alopecia", "scalp", "beard", "eyebrow"],
+    "skin-cosmetic": ["skin", "cosmetic", "facial", "hydrafacial", "laser", "peel", "pigment", "mnrf"],
+    dermatology: ["dermatology", "derma", "acne", "eczema", "psoriasis", "vitiligo", "skin", "wart"],
+    std: ["std", "sti", "sexual", "herpes", "syphilis", "hiv", "molluscum"],
+  };
+  const keys = [...(keywordsByCategory[serviceCategory] || [serviceCategory])];
+  if (catLabel) keys.push(catLabel.toLowerCase());
+  return cats.some((cat) => keys.some((k) => cat.includes(k)));
+}
+
 export default async function CategoryDepartmentPage({ params }: Props) {
   const { category } = await params;
   const page = await loadPage(category);
@@ -90,6 +107,26 @@ export default async function CategoryDepartmentPage({ params }: Props) {
   const catObj = serviceCategories.find((c) => c.id === page.serviceCategory);
   const categoryTreatments = await listTreatments(page.serviceCategory).catch(() => []);
   const liveTreatments = categoryTreatments.filter(isTreatmentLive);
+
+  let departmentBlogs: BlogCard[] = [];
+  try {
+    const liveBlogs = await listLiveBlogs();
+    departmentBlogs = liveBlogs
+      .filter((b) => matchesDepartmentBlog(b, page.serviceCategory, catObj?.label))
+      .sort((a, b) => (b.modifiedAt || b.publishAt || "").localeCompare(a.modifiedAt || a.publishAt || ""))
+      .slice(0, 3)
+      .map((b) => ({
+        url: b.url,
+        title: b.blogTitle,
+        image: b.blogImage,
+        categories: b.categories,
+        author: b.author,
+        date: displayDate(b),
+        excerpt: excerpt(b),
+      }));
+  } catch {
+    // Gracefully omit blogs if DB is unreachable
+  }
 
   const serviceLd = {
     "@context": "https://schema.org",
@@ -165,6 +202,16 @@ export default async function CategoryDepartmentPage({ params }: Props) {
       {/* Dynamic Content Sections (Above FAQs) */}
       {page.contentSections && page.contentSections.length > 0 && (
         <ServiceContentSectionsView sections={page.contentSections} />
+      )}
+
+      {/* Department Related Blogs Section (Above FAQs) */}
+      {departmentBlogs.length > 0 && (
+        <HomeBlogs
+          blogs={departmentBlogs}
+          title={`${catObj?.label || page.serviceCategory} Blogs`}
+          subtitle={`Read our latest ${catObj?.label?.toLowerCase() || page.serviceCategory} care guides and expert medical insights.`}
+          sectionClassName="bg-white py-12 md:py-16 border-b border-gray-100 mx-auto max-w-[1440px] px-5 sm:px-8 xl:px-[110px]"
+        />
       )}
 
       {/* Section 6: Frequently Asked Questions (FAQ) */}
