@@ -5,7 +5,7 @@ export default function Doctor() {
     <section id="doctor" className="mx-auto max-w-[1440px] px-5 pt-14 md:px-8 lg:pt-[54px] xl:px-[110px]">
       <div className="flex flex-col gap-8 lg:flex-row lg:gap-[52px]">
         <div data-reveal="left" className="shrink-0 overflow-hidden lg:w-[489px]">
-          <Image src="/images/doctor.webp" alt="Dr. Ashok Kumar examining a patient's scalp" width={489} height={452} sizes="(min-width:1024px) 489px, 100vw" className="h-auto w-full" />
+          <Image src="/images/dr_kumars_img.png" alt="Dr. Ashok Kumar examining a patient's scalp" width={489} height={452} sizes="(min-width:1024px) 489px, 100vw" className="h-auto w-full" />
         </div>
         <div data-stagger className="flex-1">
           <p data-reveal="up" className="text-[15px] font-medium uppercase leading-[23px] tracking-[2.3px] text-brand-2 md:text-[18px]">Meet our dermatologist</p>

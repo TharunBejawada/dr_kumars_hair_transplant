@@ -54,7 +54,7 @@ export default function AboutPage() {
       <section id="doctor" className="mx-auto max-w-[1440px] px-5 pt-12 md:px-8 lg:pt-[50px] xl:px-0">
         <div className="relative flex flex-col gap-8 lg:block lg:min-h-[730px]">
           <div data-reveal="left" className="overflow-hidden rounded-[14px] lg:absolute lg:left-[105px] lg:top-[83px] lg:h-[647px] lg:w-[521px]">
-            <Image src="/images/doctor.webp" alt="Dr. Ashok Kumar, dermatologist and hair transplant specialist" width={521} height={647} sizes="(min-width:1024px) 521px, 100vw" className="h-full w-full object-cover" />
+            <Image src="/images/dr_kumars_img.png" alt="Dr. Ashok Kumar, dermatologist and hair transplant specialist" width={521} height={647} sizes="(min-width:1024px) 521px, 100vw" className="h-full w-full object-cover" />
           </div>
           <div data-stagger className="lg:ml-[643px] lg:w-[686px]">
             <p data-reveal="up" className="text-[15px] font-medium leading-[23px] tracking-[2.3px] text-brand-2 md:text-[18px]">Meet Dr. Ashok Kumar</p>
