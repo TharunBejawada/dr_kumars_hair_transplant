@@ -74,7 +74,7 @@ export default async function BlogPage({ params }: Props) {
 
         {blog.blogImage && (
           // eslint-disable-next-line @next/next/no-img-element
-          <img src={blog.blogImage} alt={blog.blogTitle} className="mt-7 aspect-[16/9] w-full rounded-[14px] object-cover" />
+          <img src={blog.blogImage} alt={blog.blogTitle} className="mt-7 h-auto w-full rounded-[14px] object-contain" />
         )}
 
         <div className="mt-8 space-y-8">

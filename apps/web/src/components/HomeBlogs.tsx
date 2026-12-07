@@ -44,17 +44,17 @@ export default function HomeBlogs({
             className="group overflow-hidden rounded-[12px] bg-white shadow-[0_1px_4px_rgba(0,0,0,0.2)] transition-all duration-300 hover:-translate-y-1.5 hover:shadow-[0_12px_28px_rgba(11,147,136,0.22)]"
           >
             <Link href={`/blogs/${b.url}`} target="_blank" rel="noopener noreferrer" aria-label={b.title} className="block h-full">
-              <div className="aspect-[16/10] overflow-hidden bg-mint">
+              <div className="overflow-hidden bg-white">
                 {b.image ? (
                   // eslint-disable-next-line @next/next/no-img-element
                   <img
                     src={b.image}
                     alt={b.title}
                     loading="lazy"
-                    className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
+                    className="h-auto w-full object-contain transition-transform duration-500 group-hover:scale-[1.03]"
                   />
                 ) : (
-                  <div className="flex h-full items-center justify-center bg-gradient-to-br from-brand-light/50 to-brand-2 px-6 text-center text-[20px] font-semibold text-white">
+                  <div className="flex aspect-[16/9] items-center justify-center bg-gradient-to-br from-brand-light/50 to-brand-2 px-6 text-center text-[20px] font-semibold text-white">
                     {b.title}
                   </div>
                 )}
