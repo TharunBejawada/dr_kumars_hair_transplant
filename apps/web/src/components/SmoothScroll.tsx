@@ -39,14 +39,27 @@ export default function SmoothScroll() {
     gsap.ticker.add(tick);
     gsap.ticker.lagSmoothing(0);
 
-    // Smoothly scroll back to top whenever the page refreshes (unless navigating to a #hash section)
-    if (!window.location.hash) {
-      requestAnimationFrame(() => {
-        if (window.scrollY > 0) {
-          lenis.scrollTo(0, { duration: 1.15, easing: (t) => 1 - Math.pow(1 - t, 4) });
+    // Scroll to a cross-page target (e.g. Gallery) without putting # in the URL, or smoothly scroll to top on refresh
+    let pendingTarget: string | null = null;
+    try {
+      pendingTarget = sessionStorage.getItem("dk_scroll_target");
+      if (pendingTarget) sessionStorage.removeItem("dk_scroll_target");
+    } catch {}
+
+    requestAnimationFrame(() => {
+      if (pendingTarget) {
+        const el = document.querySelector<HTMLElement>(pendingTarget);
+        if (el) {
+          const header = document.querySelector<HTMLElement>("header");
+          const offset = header ? -header.offsetHeight : -140;
+          lenis.scrollTo(el, { offset, duration: 1.2, easing: (t) => 1 - Math.pow(1 - t, 4) });
+          return;
         }
-      });
-    }
+      }
+      if (!window.location.hash && window.scrollY > 0) {
+        lenis.scrollTo(0, { duration: 1.15, easing: (t) => 1 - Math.pow(1 - t, 4) });
+      }
+    });
 
     return () => {
       gsap.ticker.remove(tick);

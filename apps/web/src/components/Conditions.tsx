@@ -1,4 +1,5 @@
 import Image from "next/image";
+import Link from "next/link";
 import { conditions } from "@/lib/content";
 
 export default function Conditions() {
@@ -26,9 +27,9 @@ export default function Conditions() {
             </li>
           ))}
         </ul>
-        <a href="#contact" data-reveal="up" className="mt-[29px] inline-flex h-[40px] items-center rounded-[5px] bg-brand-2 px-[13px] text-[18px] font-semibold text-white transition-all duration-300 hover:-translate-y-0.5 hover:bg-brand hover:shadow-lg">
+        <Link href="/dermatology" target="_blank" rel="noopener noreferrer" data-reveal="up" className="mt-[29px] inline-flex h-[40px] items-center rounded-[5px] bg-brand-2 px-[13px] text-[18px] font-semibold text-white transition-all duration-300 hover:-translate-y-0.5 hover:bg-brand hover:shadow-lg">
           Explore Dermatology Services
-        </a>
+        </Link>
       </div>
     </section>
   );

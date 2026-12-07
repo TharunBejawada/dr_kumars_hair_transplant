@@ -13,7 +13,6 @@ export function scrollToHash(hash: string, offset?: number) {
   const actualOffset = offset ?? (header ? -header.offsetHeight : -140);
   if (lenis) lenis.scrollTo(el, { offset: actualOffset, duration: 1.4, easing: (t) => 1 - Math.pow(1 - t, 4) });
   else window.scrollTo({ top: el.getBoundingClientRect().top + window.scrollY + actualOffset, behavior: "smooth" });
-  history.replaceState(null, "", hash);
   return true;
 }
 

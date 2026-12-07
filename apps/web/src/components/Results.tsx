@@ -1,4 +1,5 @@
 import Image from "next/image";
+import Link from "next/link";
 import { FaArrowRight } from "react-icons/fa6";
 import { results } from "@/lib/content";
 
@@ -32,9 +33,9 @@ export default function Results() {
               </li>
             ))}
           </ul>
-          <a href="#contact" data-reveal="up" className="mt-[32px] xl:relative xl:-left-[17px] inline-flex h-[40px] w-[250px] items-center justify-center rounded-[5px] bg-brand-2 text-[18px] font-semibold text-white transition-all duration-300 hover:-translate-y-0.5 hover:bg-brand hover:shadow-lg">
+          <Link href="/contact-us" target="_blank" rel="noopener noreferrer" data-reveal="up" className="mt-[32px] xl:relative xl:-left-[17px] inline-flex h-[40px] w-[250px] items-center justify-center rounded-[5px] bg-brand-2 text-[18px] font-semibold text-white transition-all duration-300 hover:-translate-y-0.5 hover:bg-brand hover:shadow-lg">
             View Patient Results
-          </a>
+          </Link>
         </div>
       </div>
     </section>

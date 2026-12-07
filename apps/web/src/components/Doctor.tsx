@@ -1,4 +1,5 @@
 import Image from "next/image";
+import Link from "next/link";
 
 export default function Doctor() {
   return (
@@ -22,9 +23,9 @@ export default function Doctor() {
             <p data-reveal="up">His areas of practice include hair transplantation, hair loss management, clinical dermatology, and aesthetic treatments.</p>
             <p data-reveal="up">He believes that every patient deserves individual attention and a clear understanding of their treatment options. His approach focuses on detailed consultations, appropriate procedures, and personalised guidance.</p>
           </div>
-          <a href="#contact" data-reveal="up" className="mt-[16px] inline-flex h-[40px] items-center rounded-[5px] bg-brand-2 px-[24.5px] text-[16px] font-semibold text-white transition-all duration-300 hover:-translate-y-0.5 hover:bg-brand hover:shadow-lg md:text-[18px]">
+          <Link href="/about" target="_blank" rel="noopener noreferrer" data-reveal="up" className="mt-[16px] inline-flex h-[40px] items-center rounded-[5px] bg-brand-2 px-[24.5px] text-[16px] font-semibold text-white transition-all duration-300 hover:-translate-y-0.5 hover:bg-brand hover:shadow-lg md:text-[18px]">
             Know More About Dr. Ashok Kumar
-          </a>
+          </Link>
         </div>
       </div>
     </section>

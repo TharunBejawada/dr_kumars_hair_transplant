@@ -7,7 +7,7 @@ import { usePathname } from "next/navigation";
 import { FaChevronDown, FaChevronRight, FaPhone, FaXmark } from "react-icons/fa6";
 import { clinic } from "@/lib/content";
 import { NAV_DEPARTMENTS, cleanTreatmentName, type NavDepartmentMenu } from "@/lib/nav-treatments";
-import ScrollLink from "./ScrollLink";
+import { scrollToHash, scrollToTop } from "@/lib/scroll";
 
 interface HeaderProps {
   initialTreatments?: { title: string; slug: string; serviceCategory: string }[];
@@ -147,8 +147,25 @@ export default function Header({ initialTreatments }: HeaderProps) {
   const pathname = usePathname();
   const onHome = pathname === "/";
 
-  // On inner pages, in-page anchors point back to the home page sections.
-  const link = (href: string) => (href.startsWith("#") && !onHome ? `/${href}` : href);
+  const handleHomeClick = (e: React.MouseEvent) => {
+    setOpen(false);
+    if (onHome) {
+      e.preventDefault();
+      scrollToTop();
+    }
+  };
+
+  const handleGalleryClick = (e: React.MouseEvent) => {
+    setOpen(false);
+    if (onHome) {
+      e.preventDefault();
+      scrollToHash("#results");
+    } else {
+      try {
+        sessionStorage.setItem("dk_scroll_target", "#results");
+      } catch {}
+    }
+  };
 
   const pick = (tab?: string) => {
     if (tab) window.dispatchEvent(new CustomEvent("select-treatment-tab", { detail: tab }));
@@ -276,12 +293,13 @@ export default function Header({ initialTreatments }: HeaderProps) {
           <ul className="hidden items-center gap-[22px] xl:gap-[32px] 2xl:gap-[38px] lg:flex">
             {/* 1. Home */}
             <li className="py-[11px]">
-              <ScrollLink
-                href={link("#home")}
+              <Link
+                href="/"
+                onClick={handleHomeClick}
                 className="relative inline-block text-[16px] xl:text-[17px] font-medium leading-[27px] after:absolute after:inset-x-0 after:-bottom-[3px] after:h-[2px] after:origin-left after:scale-x-0 after:bg-white after:transition-transform after:duration-300 hover:after:scale-x-100"
               >
                 Home
-              </ScrollLink>
+              </Link>
             </li>
 
             {/* 2. About Us */}
@@ -315,12 +333,13 @@ export default function Header({ initialTreatments }: HeaderProps) {
 
             {/* 8. Gallery */}
             <li className="py-[11px]">
-              <ScrollLink
-                href={link("#results")}
+              <Link
+                href="/"
+                onClick={handleGalleryClick}
                 className="relative inline-block text-[16px] xl:text-[17px] font-medium leading-[27px] after:absolute after:inset-x-0 after:-bottom-[3px] after:h-[2px] after:origin-left after:scale-x-0 after:bg-white after:transition-transform after:duration-300 hover:after:scale-x-100"
               >
                 Gallery
-              </ScrollLink>
+              </Link>
             </li>
 
             {/* 9. Contact Us */}
@@ -373,13 +392,13 @@ export default function Header({ initialTreatments }: HeaderProps) {
           className="flex-1 overflow-y-auto overscroll-contain nav-dropdown-scrollbar divide-y divide-white/10 px-5 py-3"
         >
           <li>
-            <ScrollLink
-              href={link("#home")}
-              onNavigate={() => setOpen(false)}
+            <Link
+              href="/"
+              onClick={handleHomeClick}
               className="block py-3 text-[16px] font-medium text-white hover:text-teal-200 transition-colors"
             >
               Home
-            </ScrollLink>
+            </Link>
           </li>
           <li>
             <Link
@@ -487,13 +506,13 @@ export default function Header({ initialTreatments }: HeaderProps) {
             </Link>
           </li>
           <li>
-            <ScrollLink
-              href={link("#results")}
-              onNavigate={() => setOpen(false)}
+            <Link
+              href="/"
+              onClick={handleGalleryClick}
               className="block py-3 text-[16px] font-medium text-white hover:text-teal-200 transition-colors"
             >
               Gallery
-            </ScrollLink>
+            </Link>
           </li>
           <li>
             <Link
