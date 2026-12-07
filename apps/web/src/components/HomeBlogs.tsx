@@ -43,7 +43,7 @@ export default function HomeBlogs({
             data-reveal="up"
             className="group overflow-hidden rounded-[12px] bg-white shadow-[0_1px_4px_rgba(0,0,0,0.2)] transition-all duration-300 hover:-translate-y-1.5 hover:shadow-[0_12px_28px_rgba(11,147,136,0.22)]"
           >
-            <Link href={`/blogs/${b.url}`} target="_blank" rel="noopener noreferrer" className="block h-full">
+            <Link href={`/blogs/${b.url}`} target="_blank" rel="noopener noreferrer" aria-label={b.title} className="block h-full">
               <div className="aspect-[16/10] overflow-hidden bg-mint">
                 {b.image ? (
                   // eslint-disable-next-line @next/next/no-img-element
@@ -58,12 +58,6 @@ export default function HomeBlogs({
                     {b.title}
                   </div>
                 )}
-              </div>
-              <div className="p-5">
-                <h3 className="text-[18px] font-semibold leading-[26px] text-gray-900 group-hover:text-brand transition-colors">
-                  {b.title}
-                </h3>
-                {b.excerpt && <p className="mt-2 text-[14px] leading-[22px] text-gray-600 line-clamp-3">{b.excerpt}</p>}
               </div>
             </Link>
           </li>

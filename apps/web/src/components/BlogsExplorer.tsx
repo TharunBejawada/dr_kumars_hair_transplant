@@ -36,7 +36,7 @@ export default function BlogsExplorer({ blogs }: { blogs: BlogCard[] }) {
         <ul className="mt-8 grid gap-7 sm:grid-cols-2 lg:grid-cols-3">
           {shown.slice(0, visible).map((b) => (
             <li key={b.url} className="group overflow-hidden rounded-[12px] bg-white shadow-[0_1px_4px_rgba(0,0,0,0.25)] transition-all duration-300 hover:-translate-y-1.5 hover:shadow-[0_12px_28px_rgba(11,147,136,0.25)]">
-              <Link href={`/blogs/${b.url}`} target="_blank" rel="noopener noreferrer" className="block h-full">
+              <Link href={`/blogs/${b.url}`} target="_blank" rel="noopener noreferrer" aria-label={b.title} className="block h-full">
                 <div className="aspect-[16/10] overflow-hidden bg-mint">
                   {b.image ? (
                     // eslint-disable-next-line @next/next/no-img-element
@@ -44,12 +44,6 @@ export default function BlogsExplorer({ blogs }: { blogs: BlogCard[] }) {
                   ) : (
                     <div className="flex h-full items-center justify-center bg-gradient-to-br from-brand-light/50 to-brand-2 px-6 text-center text-[20px] font-semibold text-white">{b.title}</div>
                   )}
-                </div>
-                <div className="p-5">
-                  {b.categories[0] && <span className="rounded-full bg-brand/10 px-3 py-0.5 text-[12px] font-semibold text-brand">{b.categories[0]}</span>}
-                  <h2 className="mt-3 text-[18px] font-semibold leading-[26px] group-hover:text-brand">{b.title}</h2>
-                  <p className="mt-2 text-[14px] leading-[22px] text-gray-600">{b.excerpt}</p>
-                  <p className="mt-4 text-[13px] text-gray-500">{[b.date, b.author].filter(Boolean).join(" · ")}</p>
                 </div>
               </Link>
             </li>
