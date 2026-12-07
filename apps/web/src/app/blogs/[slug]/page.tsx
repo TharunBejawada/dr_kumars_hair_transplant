@@ -3,6 +3,7 @@ import Link from "next/link";
 import { redirect } from "next/navigation";
 import PublicShell from "@/components/PublicShell";
 import ShareLinks from "@/components/ShareLinks";
+import ConsultationButton from "@/components/ConsultationButton";
 import { getLiveBlogByUrl, listLiveBlogsCached } from "@/lib/db/blogs";
 import { absoluteUrl, displayDate, excerpt, plainText, siteUrl } from "@/lib/blog-utils";
 
@@ -106,7 +107,7 @@ export default async function BlogPage({ params }: Props) {
 
         <div className="mt-8 flex flex-wrap items-center justify-between gap-5 border-t pt-6">
           <ShareLinks url={url} title={blog.blogTitle} />
-          <Link href="/#contact" className="inline-flex h-[40px] items-center rounded-[5px] bg-brand-2 px-[28px] text-[18px] font-semibold text-white transition-all hover:-translate-y-0.5 hover:bg-brand hover:shadow-lg">Book an Appointment</Link>
+          <ConsultationButton className="inline-flex h-[40px] items-center rounded-[5px] bg-brand-2 px-[28px] text-[18px] font-semibold text-white transition-all hover:-translate-y-0.5 hover:bg-brand hover:shadow-lg">Book an Appointment</ConsultationButton>
         </div>
       </article>
 

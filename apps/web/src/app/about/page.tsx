@@ -1,8 +1,8 @@
 import type { Metadata } from "next";
 import Image from "next/image";
-import Link from "next/link";
 import PublicShell from "@/components/PublicShell";
 import Appointment from "@/components/Appointment";
+import ConsultationButton from "@/components/ConsultationButton";
 import { clinic } from "@/lib/content";
 import { siteUrl } from "@/lib/blog-utils";
 
@@ -69,10 +69,10 @@ export default function AboutPage() {
               <p data-reveal="up">Dr. Ashok Kumar specialises in hair transplantation techniques, including Follicular Unit Extraction (FUE) and Direct Hair Implantation (DHI), along with non-surgical hair restoration procedures such as PRP and GFC therapy.</p>
               <p data-reveal="up">Beyond hair restoration, he provides dermatological care for acne, pigmentation, eczema, psoriasis, skin infections, and other common skin conditions. He also offers cosmetic dermatology procedures and confidential consultations for sexually transmitted infections (STIs). His treatment philosophy centres on accurate diagnosis, ethical medical practice, patient safety, and personalised care.</p>
             </div>
-            <Link href="/#contact" data-reveal="up" className={`${btn} mt-[19px] h-[57px] gap-[10px] px-[31px] text-[18px] font-semibold md:text-[21px]`}>
+            <ConsultationButton className={`${btn} mt-[19px] h-[57px] gap-[10px] px-[31px] text-[18px] font-semibold md:text-[21px]`}>
               <Image src="/images/about/icon-calendar.webp" alt="" width={47} height={45} className="h-auto w-[40px] md:w-[47px]" aria-hidden />
               Book a Consultation
-            </Link>
+            </ConsultationButton>
           </div>
         </div>
       </section>
@@ -124,9 +124,9 @@ export default function AboutPage() {
             <p data-reveal="up" className="mt-[17px] text-[16px] leading-[29px] md:text-[18px]">Whether you need treatment for hair loss, support for a skin condition, or advice about an aesthetic procedure, our team is here to help you make informed decisions about your care.</p>
             <p data-reveal="up" className="mt-[18px] text-[17px] font-semibold leading-[33px] md:text-[21px]">Book a consultation with Dr. Ashok Kumar at Dr. Kumar&apos;s Skin &amp; Hair Transplant Center, Kondapur, Hyderabad.</p>
             <div data-reveal="up" className="mt-[9px] flex flex-wrap gap-[24px]">
-              <Link href="/#contact" className="inline-flex h-[61px] items-center gap-[10px] rounded-[6px] border border-white bg-white px-[14px] pr-[18px] text-[18px] font-semibold text-brand shadow-[0_4px_4px_#0b9388] transition-all duration-300 hover:-translate-y-0.5 hover:shadow-[0_8px_16px_rgba(0,0,0,0.25)] md:text-[21px]">
+              <ConsultationButton className="inline-flex h-[61px] items-center gap-[10px] rounded-[6px] border border-white bg-white px-[14px] pr-[18px] text-[18px] font-semibold text-brand shadow-[0_4px_4px_#0b9388] transition-all duration-300 hover:-translate-y-0.5 hover:shadow-[0_8px_16px_rgba(0,0,0,0.25)] md:text-[21px]">
                 <Image src="/images/about/icon-calendar.webp" alt="" width={47} height={45} className="h-auto w-[40px] md:w-[47px]" aria-hidden />Book Your Consultation
-              </Link>
+              </ConsultationButton>
               <a href={clinic.phoneHref} className="inline-flex h-[61px] items-center gap-[10px] rounded-[6px] bg-[#0eac9f] px-[14px] pr-[18px] text-[18px] font-semibold text-white transition-all duration-300 hover:-translate-y-0.5 hover:bg-brand hover:shadow-[0_8px_16px_rgba(0,0,0,0.25)] md:text-[21px]">
                 <Image src="/images/about/icon-phone.webp" alt="" width={49} height={47} className="h-auto w-[40px] md:w-[49px]" aria-hidden />{clinic.phone}
               </a>
