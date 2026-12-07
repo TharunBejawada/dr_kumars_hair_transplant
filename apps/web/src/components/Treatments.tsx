@@ -12,14 +12,14 @@ const tabs = Object.keys(treatmentTabs) as TreatmentTab[];
 const tabToSlug: Record<TreatmentTab, string> = {
   Hair: "/hair",
   Skin: "/skin-cosmetic",
-  "Sti Care": "/std",
+  STD: "/std",
   Body: "/dermatology",
 };
 
 const tabToCategory: Record<TreatmentTab, string> = {
   Hair: "hair",
   Skin: "skin-cosmetic",
-  "Sti Care": "std",
+  STD: "std",
   Body: "dermatology",
 };
 
@@ -88,7 +88,7 @@ export default function Treatments({ dynamicTreatments }: TreatmentsProps) {
           Treatments for Your Skin, Hair &amp; Overall Well-Being
         </h3>
         <p data-reveal="up" className="mx-auto mt-[14px] max-w-[1063px] text-[15px] leading-[25px] md:text-[16px]">
-          At Dr. Kumar&apos;s Skin &amp; Hair Transplant Center, we provide a range of dermatology, hair restoration, cosmetic, and STI care services. Explore our treatments to learn about available options for your concerns.
+          At Dr. Kumar&apos;s Skin &amp; Hair Transplant Center, we provide a range of dermatology, hair restoration, cosmetic, and STD care services. Explore our treatments to learn about available options for your concerns.
         </p>
 
         <div role="tablist" aria-label="Treatment categories" data-reveal="up" className="mt-[25px] flex flex-wrap justify-center gap-[10px] md:gap-[22px]">

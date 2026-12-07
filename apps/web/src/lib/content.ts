@@ -23,13 +23,13 @@ export const nav = [
   { label: "Hair", href: "#treatments", tab: "Hair" },
   { label: "Skin & Cosmetic", href: "#treatments", tab: "Skin" },
   { label: "Dermatology", href: "#dermatology" },
-  { label: "STD", href: "#treatments", tab: "Sti Care" },
+  { label: "STD", href: "#treatments", tab: "STD" },
   { label: "Blog", href: "/blogs" },
   { label: "Gallery", href: "#results" },
   { label: "Contact Us", href: "#contact" },
 ] as const;
 
-export type TreatmentTab = "Skin" | "Hair" | "Body" | "Sti Care";
+export type TreatmentTab = "Skin" | "Hair" | "Body" | "STD";
 
 export const treatmentTabs: Record<
   TreatmentTab,
@@ -50,10 +50,10 @@ export const treatmentTabs: Record<
       "Body treatments for hair removal, pigmentation and skin blemishes, delivered with careful assessment and aftercare.",
     cta: "View All Body Treatments",
   },
-  "Sti Care": {
+  STD: {
     intro:
-      "Confidential diagnosis and management of sexually transmitted infections in a respectful, private setting.",
-    cta: "View All STI Care",
+      "Confidential diagnosis and management of sexually transmitted diseases in a respectful, private setting.",
+    cta: "View All STD Treatments",
   },
 };
 

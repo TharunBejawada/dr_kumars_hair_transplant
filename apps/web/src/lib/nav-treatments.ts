@@ -51,7 +51,7 @@ export const NAV_DEPARTMENTS: NavDepartmentMenu[] = [
     id: "std",
     label: "STD",
     departmentHref: "/std",
-    tab: "Sti Care",
+    tab: "STD",
     treatments: [],
   },
 ];

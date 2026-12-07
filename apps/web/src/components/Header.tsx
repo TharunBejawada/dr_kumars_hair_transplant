@@ -4,7 +4,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
 import { usePathname } from "next/navigation";
-import { FaChevronDown, FaChevronRight, FaPhone } from "react-icons/fa6";
+import { FaChevronDown, FaChevronRight, FaPhone, FaXmark } from "react-icons/fa6";
 import { clinic } from "@/lib/content";
 import { NAV_DEPARTMENTS, cleanTreatmentName, type NavDepartmentMenu } from "@/lib/nav-treatments";
 import ScrollLink from "./ScrollLink";
@@ -207,9 +207,10 @@ export default function Header({ initialTreatments }: HeaderProps) {
               }`}
             />
           </a>
+          {/* Desktop Call Button (hidden on mobile) */}
           <a
             href={clinic.phoneHref}
-            className="group flex items-center"
+            className="group hidden items-center lg:flex"
             aria-label={`Call ${clinic.phone}`}
           >
             <span
@@ -230,7 +231,7 @@ export default function Header({ initialTreatments }: HeaderProps) {
               </span>
             </span>
             <span
-              className={`-ml-4 hidden items-center rounded-r-[18px] bg-brand text-white transition-all duration-300 group-hover:bg-brand-2 sm:flex ${
+              className={`-ml-4 flex items-center rounded-r-[18px] bg-brand text-white transition-all duration-300 group-hover:bg-brand-2 ${
                 scrolled
                   ? "h-[34px] md:h-[36px] pl-6 pr-3 text-[15px] font-medium"
                   : "h-[40px] pl-7 pr-3 text-[18px] font-medium"
@@ -239,36 +240,37 @@ export default function Header({ initialTreatments }: HeaderProps) {
               {clinic.phone}
             </span>
           </a>
-        </div>
-      </div>
 
-      {/* Navigation bar */}
-      <nav aria-label="Primary" className="h-[50px] bg-brand text-white relative">
-        <div className="mx-auto flex h-full max-w-[1440px] items-center justify-between px-5 md:px-8 xl:px-[110px] lg:justify-center">
-          <span className="text-[17px] font-semibold lg:hidden">Menu</span>
+          {/* Mobile Burger Icon (replaces top Call button beside logo) */}
           <button
             type="button"
-            className="flex size-10 flex-col items-center justify-center gap-[5px] lg:hidden cursor-pointer"
-            aria-label="Toggle navigation"
+            className="flex size-11 flex-col items-center justify-center gap-[5px] rounded-xl bg-mint text-[#08322e] transition hover:bg-teal-100/70 lg:hidden cursor-pointer"
+            aria-label="Open navigation menu"
             aria-expanded={open}
             onClick={() => setOpen((o) => !o)}
           >
             <span
-              className={`h-[2px] w-6 bg-white transition-transform ${
-                open ? "translate-y-[7px] rotate-45" : ""
+              className={`h-[2.2px] w-6 rounded-full bg-[#08322e] transition-transform duration-300 ${
+                open ? "translate-y-[7.2px] rotate-45" : ""
               }`}
             />
             <span
-              className={`h-[2px] w-6 bg-white transition-opacity ${
+              className={`h-[2.2px] w-6 rounded-full bg-brand transition-opacity duration-300 ${
                 open ? "opacity-0" : ""
               }`}
             />
             <span
-              className={`h-[2px] w-6 bg-white transition-transform ${
-                open ? "-translate-y-[7px] -rotate-45" : ""
+              className={`h-[2.2px] w-6 rounded-full bg-[#08322e] transition-transform duration-300 ${
+                open ? "-translate-y-[7.2px] -rotate-45" : ""
               }`}
             />
           </button>
+        </div>
+      </div>
+
+      {/* Desktop Navigation bar */}
+      <nav aria-label="Primary" className="hidden lg:block h-[50px] bg-brand text-white relative">
+        <div className="mx-auto flex h-full max-w-[1440px] items-center justify-center px-5 md:px-8 xl:px-[110px]">
 
           {/* Desktop Navigation */}
           <ul className="hidden items-center gap-[22px] xl:gap-[32px] 2xl:gap-[38px] lg:flex">
@@ -334,152 +336,191 @@ export default function Header({ initialTreatments }: HeaderProps) {
             </li>
           </ul>
         </div>
-
-        {/* Mobile Navigation Drawer */}
-        {open && (
-          <ul
-            data-lenis-prevent
-            data-lenis-prevent-wheel
-            data-lenis-prevent-touch
-            className="absolute inset-x-0 top-[50px] bg-[#072d29] px-5 py-3 shadow-2xl lg:hidden max-h-[80vh] overflow-y-auto overscroll-contain nav-dropdown-scrollbar divide-y divide-white/10 z-50"
-          >
-            <li>
-              <ScrollLink
-                href={link("#home")}
-                onNavigate={() => setOpen(false)}
-                className="block py-2.5 text-[16px] font-medium text-white"
-              >
-                Home
-              </ScrollLink>
-            </li>
-            <li>
-              <Link
-                href="/about"
-                target="_blank"
-                rel="noopener noreferrer"
-                onClick={() => setOpen(false)}
-                className="block py-2.5 text-[16px] font-medium text-white"
-              >
-                About Us
-              </Link>
-            </li>
-
-            {/* Departments with Expandable Submenus on Mobile */}
-            {departments.map((dept) => {
-              const isExpanded = mobileExpandedCat === dept.id;
-              return (
-                <li key={dept.id} className="py-1">
-                  <div className="flex items-center justify-between py-2">
-                    <Link
-                      href={dept.departmentHref}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      onClick={() => {
-                        pick(dept.tab);
-                        setOpen(false);
-                      }}
-                      className="text-[16px] font-semibold text-white"
-                    >
-                      {dept.label}
-                    </Link>
-                    <button
-                      type="button"
-                      onClick={() =>
-                        setMobileExpandedCat(isExpanded ? null : dept.id)
-                      }
-                      className="p-2 text-white/80 hover:text-white cursor-pointer"
-                      aria-label={`Toggle ${dept.label} treatments`}
-                    >
-                      <FaChevronDown
-                        className={`size-3 transition-transform ${
-                          isExpanded ? "rotate-180" : ""
-                        }`}
-                      />
-                    </button>
-                  </div>
-
-                  {isExpanded && (
-                    <div className="pl-4 pb-2 border-l-2 border-brand/50 ml-2">
-                      {dept.treatments.length > 0 ? (
-                        <>
-                          <ul className="max-h-[280px] overflow-y-auto overscroll-contain nav-dropdown-scrollbar space-y-1.5 pr-1">
-                            {dept.treatments.map((t) => (
-                              <li key={t.name}>
-                                <Link
-                                  href={t.href}
-                                  target="_blank"
-                                  rel="noopener noreferrer"
-                                  onClick={() => setOpen(false)}
-                                  className="block py-1 text-[13.5px] text-teal-100 hover:text-white"
-                                >
-                                  {t.name}
-                                </Link>
-                              </li>
-                            ))}
-                          </ul>
-                          <div className="pt-2">
-                            <Link
-                              href={dept.departmentHref}
-                              target="_blank"
-                              rel="noopener noreferrer"
-                              onClick={() => setOpen(false)}
-                              className="block text-[12px] font-bold text-teal-300"
-                            >
-                              Explore {dept.label} Department →
-                            </Link>
-                          </div>
-                        </>
-                      ) : (
-                        <Link
-                          href={dept.departmentHref}
-                          target="_blank"
-                          rel="noopener noreferrer"
-                          onClick={() => setOpen(false)}
-                          className="block text-[12.5px] font-bold text-teal-300 py-1"
-                        >
-                          Explore {dept.label} Department →
-                        </Link>
-                      )}
-                    </div>
-                  )}
-                </li>
-              );
-            })}
-
-            <li>
-              <Link
-                href="/blogs"
-                target="_blank"
-                rel="noopener noreferrer"
-                onClick={() => setOpen(false)}
-                className="block py-2.5 text-[16px] font-medium text-white"
-              >
-                Blog
-              </Link>
-            </li>
-            <li>
-              <ScrollLink
-                href={link("#results")}
-                onNavigate={() => setOpen(false)}
-                className="block py-2.5 text-[16px] font-medium text-white"
-              >
-                Gallery
-              </ScrollLink>
-            </li>
-            <li>
-              <Link
-                href="/contact-us"
-                target="_blank"
-                rel="noopener noreferrer"
-                onClick={() => setOpen(false)}
-                className="block py-2.5 text-[16px] font-medium text-white"
-              >
-                Contact Us
-              </Link>
-            </li>
-          </ul>
-        )}
       </nav>
+
+      {/* Mobile Right-to-Left Sidebar Backdrop */}
+      <div
+        aria-hidden="true"
+        onClick={() => setOpen(false)}
+        className={`fixed inset-0 z-[60] bg-black/50 transition-opacity duration-300 lg:hidden ${
+          open ? "pointer-events-auto opacity-100" : "pointer-events-none opacity-0"
+        }`}
+      />
+
+      {/* Mobile Right-to-Left Slide-Out Sidebar */}
+      <aside
+        aria-label="Mobile Navigation"
+        className={`fixed inset-y-0 right-0 z-[70] flex w-[82%] max-w-[340px] flex-col bg-[#072d29] text-white shadow-2xl transition-transform duration-300 ease-out lg:hidden ${
+          open ? "translate-x-0" : "translate-x-full"
+        }`}
+      >
+        <div className="flex items-center justify-between border-b border-white/15 px-5 py-4">
+          <span className="text-[16px] font-bold tracking-wide text-teal-200">Menu</span>
+          <button
+            type="button"
+            onClick={() => setOpen(false)}
+            aria-label="Close navigation menu"
+            className="flex size-9 items-center justify-center rounded-lg bg-white/10 text-white transition hover:bg-white/20 cursor-pointer"
+          >
+            <FaXmark className="size-4" />
+          </button>
+        </div>
+
+        <ul
+          data-lenis-prevent
+          data-lenis-prevent-wheel
+          data-lenis-prevent-touch
+          className="flex-1 overflow-y-auto overscroll-contain nav-dropdown-scrollbar divide-y divide-white/10 px-5 py-3"
+        >
+          <li>
+            <ScrollLink
+              href={link("#home")}
+              onNavigate={() => setOpen(false)}
+              className="block py-3 text-[16px] font-medium text-white hover:text-teal-200 transition-colors"
+            >
+              Home
+            </ScrollLink>
+          </li>
+          <li>
+            <Link
+              href="/about"
+              target="_blank"
+              rel="noopener noreferrer"
+              onClick={() => setOpen(false)}
+              className="block py-3 text-[16px] font-medium text-white hover:text-teal-200 transition-colors"
+            >
+              About Us
+            </Link>
+          </li>
+
+          {/* Departments with Expandable Submenus on Mobile */}
+          {departments.map((dept) => {
+            const isExpanded = mobileExpandedCat === dept.id;
+            return (
+              <li key={dept.id} className="py-1">
+                <div className="flex items-center justify-between py-2">
+                  <Link
+                    href={dept.departmentHref}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    onClick={() => {
+                      pick(dept.tab);
+                      setOpen(false);
+                    }}
+                    className="text-[16px] font-semibold text-white hover:text-teal-200 transition-colors"
+                  >
+                    {dept.label}
+                  </Link>
+                  <button
+                    type="button"
+                    onClick={() =>
+                      setMobileExpandedCat(isExpanded ? null : dept.id)
+                    }
+                    className="p-2 text-white/80 hover:text-white cursor-pointer"
+                    aria-label={`Toggle ${dept.label} treatments`}
+                  >
+                    <FaChevronDown
+                      className={`size-3 transition-transform duration-200 ${
+                        isExpanded ? "rotate-180" : ""
+                      }`}
+                    />
+                  </button>
+                </div>
+
+                {isExpanded && (
+                  <div className="pl-4 pb-2.5 border-l-2 border-brand/50 ml-2">
+                    {dept.treatments.length > 0 ? (
+                      <>
+                        <ul className="max-h-[260px] overflow-y-auto overscroll-contain nav-dropdown-scrollbar space-y-1.5 pr-1">
+                          {dept.treatments.map((t) => (
+                            <li key={t.name}>
+                              <Link
+                                href={t.href}
+                                target="_blank"
+                                rel="noopener noreferrer"
+                                onClick={() => setOpen(false)}
+                                className="block py-1 text-[13.5px] text-teal-100 hover:text-white"
+                              >
+                                {t.name}
+                              </Link>
+                            </li>
+                          ))}
+                        </ul>
+                        <div className="pt-2">
+                          <Link
+                            href={dept.departmentHref}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            onClick={() => setOpen(false)}
+                            className="block text-[12px] font-bold text-teal-300"
+                          >
+                            Explore {dept.label} Department →
+                          </Link>
+                        </div>
+                      </>
+                    ) : (
+                      <Link
+                        href={dept.departmentHref}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        onClick={() => setOpen(false)}
+                        className="block text-[12.5px] font-bold text-teal-300 py-1"
+                      >
+                        Explore {dept.label} Department →
+                      </Link>
+                    )}
+                  </div>
+                )}
+              </li>
+            );
+          })}
+
+          <li>
+            <Link
+              href="/blogs"
+              target="_blank"
+              rel="noopener noreferrer"
+              onClick={() => setOpen(false)}
+              className="block py-3 text-[16px] font-medium text-white hover:text-teal-200 transition-colors"
+            >
+              Blog
+            </Link>
+          </li>
+          <li>
+            <ScrollLink
+              href={link("#results")}
+              onNavigate={() => setOpen(false)}
+              className="block py-3 text-[16px] font-medium text-white hover:text-teal-200 transition-colors"
+            >
+              Gallery
+            </ScrollLink>
+          </li>
+          <li>
+            <Link
+              href="/contact-us"
+              target="_blank"
+              rel="noopener noreferrer"
+              onClick={() => setOpen(false)}
+              className="block py-3 text-[16px] font-medium text-white hover:text-teal-200 transition-colors"
+            >
+              Contact Us
+            </Link>
+          </li>
+        </ul>
+
+        <div className="border-t border-white/15 p-4">
+          <button
+            type="button"
+            onClick={() => {
+              setOpen(false);
+              window.dispatchEvent(new CustomEvent("open-consultation-popup"));
+            }}
+            className="w-full rounded-xl bg-brand py-3 text-[15px] font-semibold text-white transition hover:bg-brand-2 cursor-pointer"
+          >
+            Book a Consultation
+          </button>
+        </div>
+      </aside>
     </header>
   );
 }
