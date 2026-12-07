@@ -7,14 +7,18 @@ import Treatments from "@/components/Treatments";
 import Doctor from "@/components/Doctor";
 import Conditions from "@/components/Conditions";
 import WhyChoose from "@/components/WhyChoose";
+import HomeBlogs from "@/components/HomeBlogs";
 import Results from "@/components/Results";
 import Appointment from "@/components/Appointment";
 import Footer from "@/components/Footer";
 import FloatingContact from "@/components/FloatingContact";
 import ConsultationPopup from "@/components/ConsultationPopup";
 import ScrollToTop from "@/components/ScrollToTop";
+import type { BlogCard } from "@/components/BlogsExplorer";
 import { clinic } from "@/lib/content";
 import { listTreatments } from "@/lib/db/treatments";
+import { listLiveBlogs } from "@/lib/db/blogs";
+import { displayDate, excerpt } from "@/lib/blog-utils";
 import { isTreatmentLive } from "@drkumar/shared";
 
 export const dynamic = "force-dynamic";
@@ -52,6 +56,25 @@ export default async function Home() {
     // Client Header gracefully falls back to /api/treatments
   }
 
+  let latestBlogs: BlogCard[] = [];
+  try {
+    const liveBlogs = await listLiveBlogs();
+    latestBlogs = liveBlogs
+      .sort((a, b) => (b.modifiedAt || b.publishAt || "").localeCompare(a.modifiedAt || a.publishAt || ""))
+      .slice(0, 6)
+      .map((b) => ({
+        url: b.url,
+        title: b.blogTitle,
+        image: b.blogImage,
+        categories: b.categories,
+        author: b.author,
+        date: displayDate(b),
+        excerpt: excerpt(b),
+      }));
+  } catch {
+    // Gracefully omit blogs section if DB is unreachable
+  }
+
   return (
     <>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
@@ -65,6 +88,7 @@ export default async function Home() {
         <Doctor />
         <Conditions />
         <WhyChoose />
+        <HomeBlogs blogs={latestBlogs} />
         <Results />
         <Appointment />
       </main>
