@@ -70,13 +70,14 @@ export default function Treatments({ dynamicTreatments }: TreatmentsProps) {
   }, [active]);
 
   const currentCategory = tabToCategory[active];
-  const displayItems = allTreatments
+  const categoryItems = allTreatments
     .filter((t) => t.serviceCategory === currentCategory && isTreatmentLive(t))
     .map((t) => ({
       name: cleanTreatmentName(t.title),
       image: t.image,
       href: `/${t.serviceCategory}/${t.slug}`,
     }));
+  const displayItems = categoryItems.slice(0, 5);
 
   return (
     <section id="treatments" className="mx-auto max-w-[1440px] px-5 pt-14 md:px-8 lg:pt-[57px] xl:px-[110px]">
