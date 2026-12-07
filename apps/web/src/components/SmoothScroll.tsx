@@ -11,7 +11,13 @@ gsap.registerPlugin(ScrollTrigger);
 /** Lenis inertia scrolling, driven by GSAP's ticker so ScrollTrigger stays in sync. */
 export default function SmoothScroll() {
   useEffect(() => {
-    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    const prefersReducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    if (prefersReducedMotion) {
+      if (!window.location.hash && window.scrollY > 0) {
+        window.scrollTo({ top: 0, behavior: "auto" });
+      }
+      return;
+    }
 
     const lenis = new Lenis({
       duration: 1.15,
@@ -32,6 +38,15 @@ export default function SmoothScroll() {
     const tick = (time: number) => lenis.raf(time * 1000);
     gsap.ticker.add(tick);
     gsap.ticker.lagSmoothing(0);
+
+    // Smoothly scroll back to top whenever the page refreshes (unless navigating to a #hash section)
+    if (!window.location.hash) {
+      requestAnimationFrame(() => {
+        if (window.scrollY > 0) {
+          lenis.scrollTo(0, { duration: 1.15, easing: (t) => 1 - Math.pow(1 - t, 4) });
+        }
+      });
+    }
 
     return () => {
       gsap.ticker.remove(tick);
