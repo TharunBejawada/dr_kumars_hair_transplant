@@ -17,6 +17,8 @@ import { clinic } from "@/lib/content";
 import { listTreatments } from "@/lib/db/treatments";
 import { isTreatmentLive } from "@drkumar/shared";
 
+export const dynamic = "force-dynamic";
+
 const jsonLd = {
   "@context": "https://schema.org",
   "@type": "MedicalClinic",

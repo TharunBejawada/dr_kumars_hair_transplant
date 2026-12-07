@@ -30,23 +30,26 @@ interface TreatmentsProps {
 export default function Treatments({ dynamicTreatments }: TreatmentsProps) {
   const [active, setActive] = useState<TreatmentTab>("Skin");
   const [allTreatments, setAllTreatments] = useState<Treatment[]>(dynamicTreatments || []);
+  const [loading, setLoading] = useState<boolean>(!dynamicTreatments || dynamicTreatments.length === 0);
   const gridRef = useRef<HTMLUListElement>(null);
   const first = useRef(true);
   const data = treatmentTabs[active];
 
-  // Fetch live treatments to ensure newly added treatments appear dynamically
+  // Fetch live treatments from API to ensure data matches admin dashboard
   useEffect(() => {
     if (dynamicTreatments && dynamicTreatments.length > 0) {
       setAllTreatments(dynamicTreatments);
+      setLoading(false);
     }
-    fetch("/api/treatments")
+    fetch("/api/treatments", { cache: "no-store" })
       .then((res) => (res.ok ? res.json() : null))
       .then((data) => {
         if (data?.treatments && Array.isArray(data.treatments)) {
           setAllTreatments(data.treatments);
         }
       })
-      .catch(() => {});
+      .catch(() => {})
+      .finally(() => setLoading(false));
   }, [dynamicTreatments]);
 
   // Header nav ("Hair", "STD"…) can switch the tab.
@@ -67,30 +70,13 @@ export default function Treatments({ dynamicTreatments }: TreatmentsProps) {
   }, [active]);
 
   const currentCategory = tabToCategory[active];
-  const dynamicForCategory = allTreatments
+  const displayItems = allTreatments
     .filter((t) => t.serviceCategory === currentCategory && isTreatmentLive(t))
     .map((t) => ({
       name: cleanTreatmentName(t.title),
       image: t.image,
       href: `/${t.serviceCategory}/${t.slug}`,
     }));
-
-  const dynamicNames = new Set(dynamicForCategory.map((d) => d.name.toLowerCase().trim()));
-  const remainingDefaultItems = data.items
-    .filter((it) => !dynamicNames.has(it.name.toLowerCase().trim()))
-    .map((it) => ({
-      name: it.name,
-      image: it.image,
-      href: tabToSlug[active] || "#contact",
-    }));
-
-  const displayItems = dynamicForCategory.length > 0
-    ? [...dynamicForCategory, ...remainingDefaultItems]
-    : data.items.map((it) => ({
-        name: it.name,
-        image: it.image,
-        href: tabToSlug[active] || "#contact",
-      }));
 
   return (
     <section id="treatments" className="mx-auto max-w-[1440px] px-5 pt-14 md:px-8 lg:pt-[57px] xl:px-[110px]">
@@ -126,40 +112,55 @@ export default function Treatments({ dynamicTreatments }: TreatmentsProps) {
         </p>
       </div>
 
-      <ul ref={gridRef} data-stagger className="mt-[36px] flex flex-wrap justify-center gap-x-5 gap-y-10 lg:justify-between">
-        {displayItems.map((item, i) => (
-          <li key={`${active}-${item.name}`} data-reveal="up" className="group w-[215px] text-center">
-            <a
-              href={item.href}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="relative block h-[307px] w-[215px] cursor-pointer"
-              aria-label={`Explore ${item.name}`}
-            >
-              {item.image ? (
-                // eslint-disable-next-line @next/next/no-img-element
-                <img
-                  src={item.image}
-                  alt={item.name}
-                  className="h-full w-full object-cover rounded-[120px] transition-transform duration-500 group-hover:scale-[1.03]"
-                />
-              ) : (
-                <div className="flex h-full w-full items-center justify-center rounded-[120px] bg-gradient-to-b from-brand-light/60 to-brand-2 p-6 text-[20px] font-semibold text-white transition-transform duration-500 group-hover:scale-[1.03]">
-                  {item.name}
-                </div>
-              )}
-              <span
-                className={`absolute -bottom-[14px] left-1/2 flex size-[41px] -translate-x-1/2 items-center justify-center rounded-full border-2 border-white text-white transition-all duration-300 group-hover:scale-110 group-hover:bg-brand-2 ${
-                  i === 0 ? "bg-brand-2" : "bg-brand-light"
-                }`}
+      {displayItems.length > 0 ? (
+        <ul ref={gridRef} data-stagger className="mt-[36px] flex flex-wrap justify-center gap-x-5 gap-y-10 lg:justify-between">
+          {displayItems.map((item, i) => (
+            <li key={`${active}-${item.href}`} data-reveal="up" className="group w-[215px] text-center">
+              <a
+                href={item.href}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="relative block h-[307px] w-[215px] cursor-pointer"
+                aria-label={`Explore ${item.name}`}
               >
-                <FaArrowRight className="size-[16px]" />
-              </span>
-            </a>
-            <p className="mt-[38px] text-[16px] leading-[25px] font-medium text-gray-800">{item.name}</p>
-          </li>
-        ))}
-      </ul>
+                {item.image ? (
+                  // eslint-disable-next-line @next/next/no-img-element
+                  <img
+                    src={item.image}
+                    alt={item.name}
+                    className="h-full w-full object-cover rounded-[120px] transition-transform duration-500 group-hover:scale-[1.03]"
+                  />
+                ) : (
+                  <div className="flex h-full w-full items-center justify-center rounded-[120px] bg-gradient-to-b from-brand-light/60 to-brand-2 p-6 text-[20px] font-semibold text-white transition-transform duration-500 group-hover:scale-[1.03]">
+                    {item.name}
+                  </div>
+                )}
+                <span
+                  className={`absolute -bottom-[14px] left-1/2 flex size-[41px] -translate-x-1/2 items-center justify-center rounded-full border-2 border-white text-white transition-all duration-300 group-hover:scale-110 group-hover:bg-brand-2 ${
+                    i === 0 ? "bg-brand-2" : "bg-brand-light"
+                  }`}
+                >
+                  <FaArrowRight className="size-[16px]" />
+                </span>
+              </a>
+              <p className="mt-[38px] text-[16px] leading-[25px] font-medium text-gray-800">{item.name}</p>
+            </li>
+          ))}
+        </ul>
+      ) : loading ? (
+        <div className="mt-[36px] flex flex-wrap justify-center gap-x-5 gap-y-10 lg:justify-between">
+          {[0, 1, 2, 3, 4].map((idx) => (
+            <div key={idx} className="w-[215px] text-center">
+              <div className="h-[307px] w-[215px] animate-pulse rounded-[120px] bg-gray-200/80" />
+              <div className="mx-auto mt-[38px] h-5 w-32 animate-pulse rounded bg-gray-200/80" />
+            </div>
+          ))}
+        </div>
+      ) : (
+        <p className="mt-[36px] text-center text-[15px] text-gray-500">
+          No published treatments available in this category yet.
+        </p>
+      )}
 
       <div className="mt-[39px] text-center">
         <a
