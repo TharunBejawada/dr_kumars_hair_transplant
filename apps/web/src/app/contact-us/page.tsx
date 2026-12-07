@@ -39,35 +39,19 @@ export default function ContactUsPage() {
               <ContactUsForm />
             </div>
 
-            {/* Right Column: Clinic Care Image */}
+            {/* Right Column: Google Maps Location Iframe beside Form */}
             <div className="lg:col-span-6">
-              <div className="overflow-hidden rounded-2xl shadow-sm">
-                <Image
-                  src="/images/contact/care.webp"
-                  alt="Dr. Kumar's Hair Care"
-                  width={1024}
-                  height={542}
-                  className="h-auto w-full object-cover"
-                  priority
+              <div className="h-[340px] w-full overflow-hidden rounded-2xl border-4 border-white bg-white shadow-[0_0_12px_rgba(0,0,0,0.12)] sm:h-[400px] lg:h-[430px]">
+                <iframe
+                  src={clinic.mapsEmbedUrl}
+                  title="Dr. Kumar's Skin & Hair Transplant Center Location Map"
+                  className="h-full w-full border-0"
+                  loading="lazy"
+                  referrerPolicy="no-referrer-when-downgrade"
+                  allowFullScreen
                 />
               </div>
             </div>
-          </div>
-        </div>
-      </section>
-
-      {/* Google Maps Location Iframe */}
-      <section className="bg-[#f8fcfb] pb-14 pt-4 md:pb-20">
-        <div className="mx-auto max-w-[1440px] px-5 md:px-8 xl:px-[110px]">
-          <div className="h-[360px] w-full overflow-hidden rounded-2xl border-4 border-white bg-white shadow-sm sm:h-[420px] lg:h-[460px]">
-            <iframe
-              src={clinic.mapsEmbedUrl}
-              title="Dr. Kumar's Skin & Hair Transplant Center Location Map"
-              className="h-full w-full border-0"
-              loading="lazy"
-              referrerPolicy="no-referrer-when-downgrade"
-              allowFullScreen
-            />
           </div>
         </div>
       </section>
