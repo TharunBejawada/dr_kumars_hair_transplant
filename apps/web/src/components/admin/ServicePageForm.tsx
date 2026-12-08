@@ -677,38 +677,12 @@ export default function ServicePageForm({ page }: { page?: ServicePage }) {
       <div className="grid grid-cols-1 gap-6 lg:grid-cols-12">
         {/* Left Column: Form Controls (7 cols) */}
         <div className="space-y-6 lg:col-span-7">
-          {/* Card 0: Service Category & Hierarchy */}
+          {/* Card 0: Service URL */}
           <section className="rounded-xl bg-white p-5 shadow-sm border border-gray-200">
-            <h2 className="text-[17px] font-bold text-gray-900 mb-1">Service Category & URL</h2>
+            <h2 className="text-[17px] font-bold text-gray-900 mb-1">Page URL &amp; Status</h2>
             <p className="text-[13px] text-gray-500 mb-4">
-              Select which core service category this detail page belongs to.
+              Configure the public URL slug for this service page.
             </p>
-
-            <div className="mb-4">
-              <label className="mb-2 block text-[13px] font-semibold text-gray-700">Service Category *</label>
-              <div className="grid grid-cols-2 gap-2 sm:grid-cols-4">
-                {serviceCategories.map((c) => {
-                  const active = category === c.id;
-                  return (
-                    <button
-                      key={c.id}
-                      type="button"
-                      onClick={() => {
-                        setCategory(c.id);
-                        setDirty(true);
-                      }}
-                      className={`flex flex-col items-center justify-center rounded-lg p-3 text-center transition border ${active
-                          ? "border-brand bg-brand/10 text-brand ring-2 ring-brand/30 font-bold"
-                          : "border-gray-200 bg-gray-50 text-gray-700 hover:bg-gray-100"
-                        }`}
-                    >
-                      <span className="text-[14px]">{c.label}</span>
-                    </button>
-                  );
-                })}
-              </div>
-              {err("serviceCategory")}
-            </div>
 
             <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
               <div>

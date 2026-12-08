@@ -29,9 +29,7 @@ export default function ServicesTable({ initial }: { initial: ServicePage[] }) {
   const toast = useToast();
   const confirm = useConfirm();
   const [pages, setPages] = useState<ServicePage[]>(initial);
-  const [search, setSearch] = useState("");
   const [selectedCategory, setSelectedCategory] = useState<string>("all");
-  const [selectedStatus, setSelectedStatus] = useState<string>("all");
 
   async function onDelete(page: ServicePage) {
     const ok = await confirm({
@@ -53,15 +51,6 @@ export default function ServicesTable({ initial }: { initial: ServicePage[] }) {
 
   const filtered = pages.filter((p) => {
     if (selectedCategory !== "all" && p.serviceCategory !== selectedCategory) return false;
-    if (selectedStatus !== "all" && p.status !== selectedStatus) return false;
-    if (search.trim()) {
-      const q = search.toLowerCase();
-      return (
-        p.title.toLowerCase().includes(q) ||
-        p.subtitle.toLowerCase().includes(q) ||
-        p.slug.toLowerCase().includes(q)
-      );
-    }
     return true;
   });
 
@@ -94,51 +83,6 @@ export default function ServicesTable({ initial }: { initial: ServicePage[] }) {
             </button>
           );
         })}
-      </div>
-
-      {/* Filter and Search Bar */}
-      <div className="flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-3 rounded-xl bg-white p-4 shadow-sm border border-gray-100 mb-4">
-        <div className="flex flex-wrap items-center gap-2">
-          <button
-            onClick={() => setSelectedCategory("all")}
-            className={`rounded-lg px-3 py-1.5 text-[13px] font-semibold transition ${
-              selectedCategory === "all" ? "bg-brand text-white" : "bg-gray-100 text-gray-700 hover:bg-gray-200"
-            }`}
-          >
-            All Categories ({pages.length})
-          </button>
-          {serviceCategories.map((c) => (
-            <button
-              key={c.id}
-              onClick={() => setSelectedCategory(c.id)}
-              className={`rounded-lg px-3 py-1.5 text-[13px] font-semibold transition ${
-                selectedCategory === c.id ? "bg-brand text-white" : "bg-gray-100 text-gray-700 hover:bg-gray-200"
-              }`}
-            >
-              {c.label} ({getCategoryCount(c.id)})
-            </button>
-          ))}
-        </div>
-
-        <div className="flex items-center gap-2">
-          <select
-            value={selectedStatus}
-            onChange={(e) => setSelectedStatus(e.target.value)}
-            className="rounded-lg border border-gray-300 bg-white px-3 py-1.5 text-[13px] font-medium text-gray-700 outline-none focus:border-brand"
-          >
-            <option value="all">All Statuses</option>
-            <option value="published">Published</option>
-            <option value="draft">Draft</option>
-            <option value="inactive">Inactive</option>
-          </select>
-          <input
-            type="search"
-            value={search}
-            onChange={(e) => setSearch(e.target.value)}
-            placeholder="Search pages..."
-            className="w-full sm:w-56 rounded-lg border border-gray-300 bg-white px-3 py-1.5 text-[13px] outline-none focus:border-brand"
-          />
-        </div>
       </div>
 
       {/* Table of Detail Pages */}
@@ -237,9 +181,6 @@ export default function ServicesTable({ initial }: { initial: ServicePage[] }) {
               <tr>
                 <td colSpan={6} className="py-12 text-center text-gray-500">
                   <p className="text-[16px] font-medium">No service detail pages found</p>
-                  <p className="mt-1 text-[13px] text-gray-400">
-                    Try adjusting your filters or click "+ Add Detail Page" above.
-                  </p>
                 </td>
               </tr>
             )}
