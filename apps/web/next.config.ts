@@ -20,6 +20,20 @@ const nextConfig: NextConfig = {
   async headers() {
     return [{ source: "/:path*", headers: securityHeaders }];
   },
+  async rewrites() {
+    return {
+      beforeFiles: [
+        {
+          source: "/:slug((?!sitemap$)[^/]+).xml",
+          destination: "/sitemaps/:slug",
+        },
+        {
+          source: "/:slug((?!sitemap$)[^/]+).xml/",
+          destination: "/sitemaps/:slug/",
+        },
+      ],
+    };
+  },
 };
 
 export default nextConfig;

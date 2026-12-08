@@ -1,6 +1,8 @@
+export const SITEMAP_SITE_URL = "https://drkumarshairtransplant.com";
+
 export interface SitemapIndexEntry {
   loc: string;
-  lastmod: string;
+  lastmod?: string;
 }
 
 export interface SitemapUrlEntry {
@@ -29,8 +31,7 @@ export function buildSitemapIndexXml(entries: SitemapIndexEntry[]): string {
   const rows = entries
     .map(
       (e) => `  <sitemap>
-    <loc>${xmlEscape(e.loc)}</loc>
-    <lastmod>${xmlEscape(e.lastmod)}</lastmod>
+    <loc>${xmlEscape(e.loc)}</loc>${e.lastmod ? `\n    <lastmod>${xmlEscape(e.lastmod)}</lastmod>` : ""}
   </sitemap>`,
     )
     .join("\n");
@@ -46,10 +47,10 @@ export function buildUrlSetXml(entries: SitemapUrlEntry[]): string {
   const rows = entries
     .map(
       (e) => `  <url>
-    <loc>${xmlEscape(e.loc)}</loc>
-    <lastmod>${xmlEscape(e.lastmod)}</lastmod>${e.changefreq ? `\n    <changefreq>${e.changefreq}</changefreq>` : ""}${
+    <loc>${xmlEscape(e.loc)}</loc>${e.changefreq ? `\n    <changefreq>${e.changefreq}</changefreq>` : ""}${
       e.priority ? `\n    <priority>${e.priority}</priority>` : ""
     }
+    <lastmod>${xmlEscape(e.lastmod)}</lastmod>
   </url>`,
     )
     .join("\n");
