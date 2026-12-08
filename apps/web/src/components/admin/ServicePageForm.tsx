@@ -1801,21 +1801,6 @@ export default function ServicePageForm({ page }: { page?: ServicePage }) {
             </div>
           </section>
 
-          {/* Section 7 Placeholder for Subsequent Requests */}
-          <section className="rounded-xl border border-dashed border-gray-300 bg-gray-50/70 p-5 text-center">
-            <div className="mx-auto max-w-md">
-              <span className="inline-flex items-center gap-1 rounded-full bg-gray-200 px-3 py-1 text-[12px] font-medium text-gray-700 mb-2">
-                Upcoming
-              </span>
-              <h3 className="text-[15px] font-semibold text-gray-800">
-                Ready for Section 7
-              </h3>
-              <p className="mt-1 text-[12px] text-gray-500">
-                Sections 1 through 6 are all live and configured. Provide Section 7 next and we will integrate it!
-              </p>
-            </div>
-          </section>
-
           {/* Card 3: SEO Metadata (Collapsible) */}
           <details className="rounded-xl bg-white p-5 shadow-sm border border-gray-200 group">
             <summary className="cursor-pointer font-bold text-gray-900 text-[15px] select-none flex items-center justify-between">
