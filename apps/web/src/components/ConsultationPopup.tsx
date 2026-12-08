@@ -26,7 +26,7 @@ const trustBadges = [
   { icon: "/images/about/popup-icon-3.webp", title: "Your Information Is", subtitle: "Confidential" },
 ];
 
-const box = "h-[36px] sm:h-[38px] w-full rounded-[7px] border border-[#747474]/60 bg-white px-[16px] text-[12px] outline-none transition-shadow placeholder:text-ink focus:border-brand focus:shadow-[0_0_0_3px_rgba(11,147,136,0.2)]";
+const box = "h-[32px] sm:h-[34px] w-full rounded-[7px] border border-[#747474]/60 bg-white px-[14px] text-[12px] outline-none transition-shadow placeholder:text-ink focus:border-brand focus:shadow-[0_0_0_3px_rgba(11,147,136,0.2)]";
 
 /**
  * Appears DELAY_MS after the visitor lands on any public page (the timer survives page navigation).
@@ -108,7 +108,7 @@ export default function ConsultationPopup() {
           aria-labelledby="consult-title"
           data-lenis-prevent
           onClick={(e) => e.stopPropagation()}
-          className="relative my-auto flex w-full max-w-[960px] flex-col overflow-hidden rounded-[16px] bg-[#fafdff] shadow-[0_20px_60px_rgba(0,0,0,0.25)] lg:h-[min(630px,90vh)] lg:flex-row xl:max-w-[1000px]"
+          className="relative my-auto flex w-full max-w-[840px] flex-col overflow-hidden rounded-[16px] bg-[#fafdff] shadow-[0_20px_60px_rgba(0,0,0,0.25)] lg:h-[min(560px,88vh)] lg:flex-row xl:max-w-[880px]"
           style={{ animation: "popup-pop .45s cubic-bezier(.2,.9,.3,1.2)" }}
         >
           {/* Close button inside card */}
@@ -116,45 +116,45 @@ export default function ConsultationPopup() {
             ref={closeBtn}
             onClick={dismiss}
             aria-label="Close"
-            className="absolute right-3 top-3 z-30 flex size-[34px] sm:size-[38px] items-center justify-center rounded-full bg-brand text-white shadow-md transition hover:scale-105 hover:bg-brand-2 focus:outline-none focus:ring-2 focus:ring-brand/40"
+            className="absolute right-3 top-3 z-30 flex size-[32px] sm:size-[34px] items-center justify-center rounded-full bg-brand text-white shadow-md transition hover:scale-105 hover:bg-brand-2 focus:outline-none focus:ring-2 focus:ring-brand/40"
           >
-            <FaXmark className="size-[15px] sm:size-[16px]" />
+            <FaXmark className="size-[14px] sm:size-[15px]" />
           </button>
 
           {/* Left: image with headline (desktop only) */}
           <div
             className="relative hidden h-full shrink-0 overflow-hidden bg-[#eefffe] lg:block"
-            style={{ aspectRatio: "554 / 865", width: "calc(min(630px, 90vh) * 554 / 865)" }}
+            style={{ aspectRatio: "554 / 865", width: "calc(min(560px, 88vh) * 554 / 865)" }}
           >
             <Image
               src="/images/about/popup-image.webp"
               alt=""
               fill
-              sizes="420px"
+              sizes="380px"
               className="object-contain object-top"
               aria-hidden
               priority
             />
 
             {/* Top text */}
-            <div className="relative z-10 px-5 pt-4 xl:px-6 xl:pt-5">
-              <p className="text-[11.5px] font-semibold uppercase tracking-[2px] text-brand xl:text-[12.5px]">
+            <div className="relative z-10 px-4 pt-3.5 xl:px-5 xl:pt-4">
+              <p className="text-[11px] font-semibold uppercase tracking-[2px] text-brand xl:text-[11.5px]">
                 Book an appointment
               </p>
-              <h2 className="mt-0.5 text-[21px] font-bold leading-[27px] text-[#010101] xl:text-[24px] xl:leading-[31px]">
+              <h2 className="mt-0.5 text-[19px] font-bold leading-[24px] text-[#010101] xl:text-[21px] xl:leading-[27px]">
                 Hair &amp; Skin<br />Problem Specialist
               </h2>
-              <p className="mt-1 text-[11.5px] leading-[16px] text-[#3a4c4a] xl:text-[12px] xl:leading-[17px]">
+              <p className="mt-1 text-[11px] leading-[15px] text-[#3a4c4a] xl:text-[11.5px] xl:leading-[16px]">
                 Get expert care for your hair, skin and aesthetic concerns from an experienced dermatologist.
               </p>
             </div>
 
             {/* Bottom 4 category labels positioned directly below the circles */}
-            <div className="absolute inset-x-0 z-10" style={{ top: "calc(86.82% + 7px)" }}>
+            <div className="absolute inset-x-0 z-10" style={{ top: "calc(86.82% + 5px)" }}>
               {labelPos.map((l) => (
                 <p
                   key={l.text}
-                  className="absolute -translate-x-1/2 whitespace-pre text-center text-[10px] font-semibold leading-[13px] text-[#1c2d2a] xl:text-[10.5px] xl:leading-[13.5px]"
+                  className="absolute -translate-x-1/2 whitespace-pre text-center text-[9.5px] font-semibold leading-[12px] text-[#1c2d2a] xl:text-[10px] xl:leading-[12.5px]"
                   style={{ left: l.left }}
                 >
                   {l.text}
@@ -166,27 +166,27 @@ export default function ConsultationPopup() {
           {/* Right: form & trust badges */}
           <div
             data-lenis-prevent
-            className="relative flex flex-1 flex-col justify-between overflow-y-auto overscroll-auto px-5 py-5 sm:px-7 sm:py-5 lg:px-7 lg:py-5 xl:px-8 thin-scrollbar"
+            className="relative flex flex-1 flex-col justify-between overflow-y-auto lg:overflow-visible overscroll-auto px-4 py-3.5 sm:px-6 sm:py-4 lg:px-6 lg:py-4 thin-scrollbar"
           >
-            <div className="pr-10 sm:pr-12">
-              <h2 className="text-[22px] sm:text-[24px] font-bold leading-tight text-[#010101]" id="consult-title">
+            <div className="pr-9 sm:pr-10">
+              <h2 className="text-[20px] sm:text-[22px] font-bold leading-tight text-[#010101]" id="consult-title">
                 Book Your Consultation
               </h2>
-              <p className="mt-1 text-[13px] sm:text-[13.5px] leading-relaxed text-[#3e3e3e]">
+              <p className="mt-0.5 text-[12px] sm:text-[12.5px] leading-snug text-[#3e3e3e]">
                 Fill in your details and our team will contact you to confirm your appointment.
               </p>
             </div>
 
             {status === "done" ? (
-              <div className="my-auto rounded-[10px] bg-brand/10 p-6 text-center" role="status">
-                <p className="text-[20px] font-semibold text-brand">Thank you!</p>
-                <p className="mt-2 text-[15px]">We&apos;ve received your request and our team will call you shortly to confirm your appointment.</p>
-                <button onClick={() => setOpen(false)} className="mt-5 h-[40px] rounded-[5px] bg-brand-2 px-7 text-[16px] font-semibold text-white hover:bg-brand">Close</button>
+              <div className="my-auto rounded-[10px] bg-brand/10 p-5 text-center" role="status">
+                <p className="text-[19px] font-semibold text-brand">Thank you!</p>
+                <p className="mt-1.5 text-[14px]">We&apos;ve received your request and our team will call you shortly to confirm your appointment.</p>
+                <button onClick={() => setOpen(false)} className="mt-4 h-[38px] rounded-[5px] bg-brand-2 px-6 text-[15px] font-semibold text-white hover:bg-brand">Close</button>
               </div>
             ) : (
-              <form onSubmit={onSubmit} noValidate className="mt-3 flex flex-1 flex-col justify-between">
+              <form onSubmit={onSubmit} noValidate className="mt-2 flex flex-1 flex-col justify-between">
                 <input type="text" name="website" tabIndex={-1} autoComplete="off" aria-hidden className="absolute -left-[9999px] size-0 opacity-0" />
-                <div className="space-y-2">
+                <div className="space-y-1.5">
                   <label className="block">
                     <span className="sr-only">Your name</span>
                     <input name="name" placeholder="Your Name" autoComplete="name" className={box} aria-invalid={!!errors.name} />
@@ -237,24 +237,24 @@ export default function ConsultationPopup() {
                     <textarea
                       name="message"
                       placeholder="Your Message (Optional)"
-                      className="h-[50px] sm:h-[54px] w-full resize-none rounded-[7px] border border-[#747474]/60 bg-white px-[16px] py-[7px] text-[12px] outline-none placeholder:text-ink focus:border-brand focus:shadow-[0_0_0_3px_rgba(11,147,136,0.2)]"
+                      className="h-[42px] sm:h-[44px] w-full resize-none rounded-[7px] border border-[#747474]/60 bg-white px-[14px] py-[6px] text-[12px] outline-none placeholder:text-ink focus:border-brand focus:shadow-[0_0_0_3px_rgba(11,147,136,0.2)]"
                     />
                   </label>
                 </div>
 
-                <div className="mt-2.5">
+                <div className="mt-2">
                   <button
                     type="submit"
                     disabled={status === "sending"}
-                    className="group flex h-[44px] sm:h-[46px] w-full items-center justify-center gap-2 rounded-[25px] bg-brand text-[15px] font-semibold text-white transition-all duration-300 hover:bg-brand-2 hover:shadow-lg disabled:opacity-70"
+                    className="group flex h-[38px] sm:h-[40px] w-full items-center justify-center gap-2 rounded-[25px] bg-brand text-[14.5px] font-semibold text-white transition-all duration-300 hover:bg-brand-2 hover:shadow-lg disabled:opacity-70"
                   >
                     {status === "sending" ? "Sending…" : "Book My Consultation"}
-                    <FaArrowRight className="size-[15px] transition-transform duration-300 group-hover:translate-x-1.5" />
+                    <FaArrowRight className="size-[14px] transition-transform duration-300 group-hover:translate-x-1.5" />
                   </button>
-                  <p className="mt-1 text-center text-[12px] text-gray-500">
+                  <p className="mt-1 text-center text-[11px] text-gray-500">
                     Our team will contact you to confirm your appointment.
                   </p>
-                  <div aria-live="polite" className="min-h-[14px] text-center text-[12px] text-red-600">
+                  <div aria-live="polite" className="min-h-[10px] text-center text-[11px] text-red-600">
                     {status === "error" && serverMsg}
                   </div>
                 </div>
@@ -262,11 +262,11 @@ export default function ConsultationPopup() {
             )}
 
             {/* Trust Badges */}
-            <ul className="mt-2 flex justify-between gap-2 border-t border-gray-100 pt-2">
+            <ul className="mt-1.5 flex justify-between gap-2 border-t border-gray-100 pt-1.5">
               {trustBadges.map((b) => (
                 <li key={b.title} className="flex w-[31%] flex-col items-center text-center text-[#2c3e50]">
-                  <Image src={b.icon} alt="" width={42} height={44} className="h-auto w-[36px] sm:w-[40px]" aria-hidden />
-                  <span className="mt-1 text-[10px] font-medium leading-[13px] sm:text-[10.5px] sm:leading-[13.5px]">
+                  <Image src={b.icon} alt="" width={42} height={44} className="h-auto w-[28px] sm:w-[30px]" aria-hidden />
+                  <span className="mt-0.5 text-[9.5px] font-medium leading-[12px] sm:text-[10px] sm:leading-[12.5px]">
                     {b.title}<br />{b.subtitle}
                   </span>
                 </li>
