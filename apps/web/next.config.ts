@@ -24,11 +24,11 @@ const nextConfig: NextConfig = {
     return {
       beforeFiles: [
         {
-          source: "/:slug((?!sitemap$)[^/]+).xml",
+          source: "/:slug((?!sitemap\\.)[^/]+).xml",
           destination: "/sitemaps/:slug",
         },
         {
-          source: "/:slug((?!sitemap$)[^/]+).xml/",
+          source: "/:slug((?!sitemap\\.)[^/]+).xml/",
           destination: "/sitemaps/:slug/",
         },
       ],
