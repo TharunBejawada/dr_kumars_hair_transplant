@@ -6,11 +6,10 @@ export const appointmentStatuses = ["new", "contacted", "confirmed", "completed"
 export type AppointmentStatus = (typeof appointmentStatuses)[number];
 
 export const appointmentConcerns = [
-  "Hair Loss & Thinning",
-  "Acne & Skin Problems",
-  "Pigmentation & Dark Spots",
-  "Anti-Ageing & Aesthetic Care",
-  "Other",
+  "Hair",
+  "Skin & Cosmetic",
+  "Dermatology",
+  "STD",
 ] as const;
 
 /**
