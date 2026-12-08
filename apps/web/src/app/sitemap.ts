@@ -27,25 +27,25 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   // 1. Core static pages
   const staticPages: MetadataRoute.Sitemap = [
     {
-      url: siteUrl,
+      url: `${siteUrl}/`,
       lastModified: now,
       changeFrequency: "weekly",
       priority: 1.0,
     },
     {
-      url: `${siteUrl}/about`,
+      url: `${siteUrl}/about/`,
       lastModified: now,
       changeFrequency: "monthly",
       priority: 0.8,
     },
     {
-      url: `${siteUrl}/contact-us`,
+      url: `${siteUrl}/contact-us/`,
       lastModified: now,
       changeFrequency: "monthly",
       priority: 0.8,
     },
     {
-      url: `${siteUrl}/blogs`,
+      url: `${siteUrl}/blogs/`,
       lastModified: now,
       changeFrequency: "daily",
       priority: 0.8,
@@ -61,7 +61,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     for (const s of services) {
       serviceSlugs.add(s.slug);
       servicePages.push({
-        url: `${siteUrl}/${s.slug}`,
+        url: `${siteUrl}/${s.slug}/`,
         lastModified: safeDate(s.modifiedAt, now),
         changeFrequency: "weekly",
         priority: 0.9,
@@ -73,7 +73,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     for (const slug of coreDepartmentSlugs) {
       if (!serviceSlugs.has(slug)) {
         servicePages.push({
-          url: `${siteUrl}/${slug}`,
+          url: `${siteUrl}/${slug}/`,
           lastModified: now,
           changeFrequency: "weekly",
           priority: 0.9,
@@ -90,7 +90,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     const treatments = await listTreatments();
     const liveTreatments = treatments.filter(isTreatmentLive);
     treatmentPages = liveTreatments.map((t) => ({
-      url: `${siteUrl}/${t.serviceCategory}/${t.slug}`,
+      url: `${siteUrl}/${t.serviceCategory}/${t.slug}/`,
       lastModified: safeDate(t.modifiedAt || t.createdAt, now),
       changeFrequency: "weekly",
       priority: 0.9,
@@ -104,7 +104,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   try {
     const blogs = await listLiveBlogsCached();
     blogPages = blogs.map((b) => ({
-      url: `${siteUrl}/blogs/${b.url}`,
+      url: `${siteUrl}/blogs/${b.url}/`,
       lastModified: safeDate(b.modifiedAt || b.publishAt, now),
       changeFrequency: "monthly",
       priority: 0.7,

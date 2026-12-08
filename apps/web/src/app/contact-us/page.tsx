@@ -9,7 +9,7 @@ export const metadata: Metadata = {
   title: "Contact Dr. Kumar’s Clinic – Kondapur, Hyderabad",
   description:
     "Contact Dr. Kumar’s Skin & Hair Transplant Clinic in Kondapur, Hyderabad to book appointments, consultations, or get expert advice on hair and skin treatments.",
-  alternates: { canonical: `${siteUrl}/contact-us` },
+  alternates: { canonical: `${siteUrl}/contact-us/` },
 };
 
 export default function ContactUsPage() {

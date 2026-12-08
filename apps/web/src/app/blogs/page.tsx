@@ -9,7 +9,7 @@ export const dynamic = "force-dynamic";
 export const metadata: Metadata = {
   title: "Blog | Dr. Kumar's Hair Transplant",
   description: "Articles on hair transplantation, hair loss, skin care and dermatology from Dr. Ashok Kumar's clinic in Kondapur, Hyderabad.",
-  alternates: { canonical: `${siteUrl}/blogs` },
+  alternates: { canonical: `${siteUrl}/blogs/` },
 };
 
 export default async function BlogsPage() {

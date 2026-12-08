@@ -10,7 +10,7 @@ export const metadata: Metadata = {
   title: "About Us | Dr. Kumar's Skin & Hair Transplant Centre, Kondapur",
   description:
     "Meet Dr. Ashok Kumar, an experienced dermatologist and hair transplant specialist in Kondapur, Hyderabad. Personalised dermatology, hair restoration and aesthetic care.",
-  alternates: { canonical: `${siteUrl}/about` },
+  alternates: { canonical: `${siteUrl}/about/` },
 };
 
 const stats = [

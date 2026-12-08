@@ -63,7 +63,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
         .map((k) => k.trim())
         .filter(Boolean)
     : undefined;
-  const url = `${siteUrl}/${page.slug}`;
+  const url = `${siteUrl}/${page.slug}/`;
 
   return {
     title: `${title} | ${clinic.name}`,
@@ -133,7 +133,7 @@ export default async function CategoryDepartmentPage({ params }: Props) {
     "@type": "MedicalWebPage",
     name: page.title,
     description: page.subtitle || page.metaDescription,
-    url: `${siteUrl}/${page.slug}`,
+    url: `${siteUrl}/${page.slug}/`,
     image: page.image ? (page.image.startsWith("http") ? page.image : `${siteUrl}${page.image}`) : undefined,
     provider: {
       "@type": "MedicalClinic",

@@ -9,6 +9,7 @@ const securityHeaders = [
 ];
 
 const nextConfig: NextConfig = {
+  trailingSlash: true,
   transpilePackages: ["@drkumar/shared"],
   poweredByHeader: false,
   devIndicators: false,

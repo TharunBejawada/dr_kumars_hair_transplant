@@ -24,7 +24,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   if (!blog) return { title: "Blog not found", robots: { index: false } };
   const title = blog.seoTitle || blog.blogTitle;
   const description = blog.metaDescription || excerpt(blog, 160);
-  const url = `${siteUrl}/blogs/${blog.url}`;
+  const url = `${siteUrl}/blogs/${blog.url}/`;
   return {
     title: `${title} | Dr. Kumar's Hair Transplant`,
     description,
@@ -39,7 +39,7 @@ export default async function BlogPage({ params }: Props) {
   const blog = await load((await params).slug);
   if (!blog) redirect("/");
 
-  const url = `${siteUrl}/blogs/${blog.url}`;
+  const url = `${siteUrl}/blogs/${blog.url}/`;
   const related = await listLiveBlogsCached()
     .then((all) => all.filter((b) => b.id !== blog.id && b.categories.some((c) => blog.categories.includes(c))).slice(0, 3))
     .catch(() => []);

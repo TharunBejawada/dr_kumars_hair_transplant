@@ -20,7 +20,7 @@ export const metadata: Metadata = {
     type: "website",
     title: "Dr. Kumar's Hair Transplant – Skin & Hair Care in Kondapur, Hyderabad",
     description: "Healthier Skin. Fuller Hair. Greater Confidence.",
-    url: siteUrl,
+    url: `${siteUrl}/`,
     siteName: "Dr. Kumar's Hair Transplant",
     images: [{ url: "/images/hero.webp", width: 1262, height: 841 }],
   },
