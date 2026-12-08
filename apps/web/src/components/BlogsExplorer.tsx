@@ -6,12 +6,10 @@ import { useMemo, useState } from "react";
 export interface BlogCard {
   url: string; title: string; image: string; categories: string[]; author: string; date: string; excerpt: string;
 }
-const PAGE = 9;
 
 export default function BlogsExplorer({ blogs }: { blogs: BlogCard[] }) {
   const [q, setQ] = useState("");
   const [cat, setCat] = useState("All");
-  const [visible, setVisible] = useState(PAGE);
 
   const categories = useMemo(() => ["All", ...Array.from(new Set(blogs.flatMap((b) => b.categories))).sort()], [blogs]);
   const shown = useMemo(() => {
@@ -24,17 +22,17 @@ export default function BlogsExplorer({ blogs }: { blogs: BlogCard[] }) {
       <div className="flex flex-col gap-5 md:flex-row md:items-center md:justify-between">
         <div className="flex flex-wrap gap-2" role="tablist" aria-label="Blog categories">
           {categories.map((c) => (
-            <button key={c} role="tab" aria-selected={cat === c} onClick={() => { setCat(c); setVisible(PAGE); }}
+            <button key={c} role="tab" aria-selected={cat === c} onClick={() => setCat(c)}
               className={`rounded-[5px] px-4 py-2 text-[15px] font-medium transition-all hover:-translate-y-0.5 ${cat === c ? "bg-brand-2 text-white shadow-md" : "bg-chip hover:bg-brand-light/40"}`}>{c}</button>
           ))}
         </div>
-        <input type="search" value={q} onChange={(e) => { setQ(e.target.value); setVisible(PAGE); }} placeholder="Search blogs…" aria-label="Search blogs"
+        <input type="search" value={q} onChange={(e) => setQ(e.target.value)} placeholder="Search blogs…" aria-label="Search blogs"
           className="h-[42px] w-full rounded-[7px] border border-ink px-4 text-[14px] outline-none focus:border-brand focus:shadow-[0_0_0_3px_rgba(11,147,136,0.2)] md:w-[300px]" />
       </div>
 
       {shown.length ? (
         <ul className="mt-8 grid gap-7 sm:grid-cols-2 lg:grid-cols-3">
-          {shown.slice(0, visible).map((b) => (
+          {shown.map((b) => (
             <li key={b.url} className="group overflow-hidden rounded-[12px] bg-white shadow-[0_1px_4px_rgba(0,0,0,0.25)] transition-all duration-300 hover:-translate-y-1.5 hover:shadow-[0_12px_28px_rgba(11,147,136,0.25)]">
               <Link href={`/blogs/${b.url}`} target="_blank" rel="noopener noreferrer" aria-label={b.title} className="block h-full">
                 <div className="overflow-hidden bg-white">
@@ -51,12 +49,6 @@ export default function BlogsExplorer({ blogs }: { blogs: BlogCard[] }) {
         </ul>
       ) : (
         <p className="mt-14 text-center text-[16px] text-gray-500">{blogs.length ? "No blogs match your search." : "New articles are coming soon. Please check back shortly."}</p>
-      )}
-
-      {visible < shown.length && (
-        <div className="mt-10 text-center">
-          <button onClick={() => setVisible((v) => v + PAGE)} className="inline-flex h-[40px] items-center rounded-[5px] bg-brand-2 px-[28px] text-[18px] font-semibold text-white transition-all hover:-translate-y-0.5 hover:bg-brand hover:shadow-lg">Load more</button>
-        </div>
       )}
     </div>
   );
