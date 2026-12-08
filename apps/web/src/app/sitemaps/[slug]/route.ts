@@ -25,10 +25,10 @@ export async function GET(_req: Request, { params }: { params: Promise<{ slug: s
   // 1. Static pages sitemap
   if (key === "static") {
     const staticUrls: SitemapUrlEntry[] = [
-      { loc: `${SITEMAP_SITE_URL}/`, lastmod: now.toISOString(), changefreq: "weekly", priority: "1.0" },
-      { loc: `${SITEMAP_SITE_URL}/about/`, lastmod: now.toISOString(), changefreq: "monthly", priority: "0.8" },
-      { loc: `${SITEMAP_SITE_URL}/contact-us/`, lastmod: now.toISOString(), changefreq: "monthly", priority: "0.8" },
-      { loc: `${SITEMAP_SITE_URL}/blogs/`, lastmod: now.toISOString(), changefreq: "daily", priority: "0.8" },
+      { loc: `${SITEMAP_SITE_URL}/`, lastmod: now.toISOString(), changefreq: "always", priority: "1.0" },
+      { loc: `${SITEMAP_SITE_URL}/about/`, lastmod: now.toISOString(), changefreq: "always", priority: "1.0" },
+      { loc: `${SITEMAP_SITE_URL}/contact-us/`, lastmod: now.toISOString(), changefreq: "always", priority: "1.0" },
+      { loc: `${SITEMAP_SITE_URL}/blogs/`, lastmod: now.toISOString(), changefreq: "always", priority: "1.0" },
     ];
     return xmlResponse(buildUrlSetXml(staticUrls));
   }
@@ -39,8 +39,8 @@ export async function GET(_req: Request, { params }: { params: Promise<{ slug: s
     const blogUrls: SitemapUrlEntry[] = blogs.map((b) => ({
       loc: `${SITEMAP_SITE_URL}/blogs/${b.url}/`,
       lastmod: safeIsoDate(b.modifiedAt || b.publishAt, now),
-      changefreq: "monthly",
-      priority: "0.7",
+      changefreq: "always",
+      priority: "1.0",
     }));
     return xmlResponse(buildUrlSetXml(blogUrls));
   }
@@ -73,8 +73,8 @@ export async function GET(_req: Request, { params }: { params: Promise<{ slug: s
       urls.push({
         loc,
         lastmod: safeIsoDate(s.modifiedAt || s.createdAt, now),
-        changefreq: "weekly",
-        priority: "0.9",
+        changefreq: "always",
+        priority: "1.0",
       });
     }
   }
@@ -86,8 +86,8 @@ export async function GET(_req: Request, { params }: { params: Promise<{ slug: s
     urls.push({
       loc,
       lastmod: now.toISOString(),
-      changefreq: "weekly",
-      priority: "0.9",
+      changefreq: "always",
+      priority: "1.0",
     });
   }
 
@@ -98,8 +98,8 @@ export async function GET(_req: Request, { params }: { params: Promise<{ slug: s
       urls.push({
         loc,
         lastmod: safeIsoDate(t.modifiedAt || t.createdAt, now),
-        changefreq: "weekly",
-        priority: "0.9",
+        changefreq: "always",
+        priority: "1.0",
       });
     }
   }

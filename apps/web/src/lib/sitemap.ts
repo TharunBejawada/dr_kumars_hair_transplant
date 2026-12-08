@@ -8,7 +8,7 @@ export interface SitemapIndexEntry {
 export interface SitemapUrlEntry {
   loc: string;
   lastmod: string;
-  changefreq?: "always" | "hourly" | "daily" | "weekly" | "monthly" | "yearly" | "never";
+  changefreq?: "always";
   priority?: string;
 }
 
@@ -47,9 +47,8 @@ export function buildUrlSetXml(entries: SitemapUrlEntry[]): string {
   const rows = entries
     .map(
       (e) => `  <url>
-    <loc>${xmlEscape(e.loc)}</loc>${e.changefreq ? `\n    <changefreq>${e.changefreq}</changefreq>` : ""}${
-      e.priority ? `\n    <priority>${e.priority}</priority>` : ""
-    }
+    <loc>${xmlEscape(e.loc)}</loc>${e.changefreq ? `\n    <changefreq>${e.changefreq}</changefreq>` : ""}${e.priority ? `\n    <priority>${e.priority}</priority>` : ""
+        }
     <lastmod>${xmlEscape(e.lastmod)}</lastmod>
   </url>`,
     )
