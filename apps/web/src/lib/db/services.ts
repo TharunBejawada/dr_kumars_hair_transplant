@@ -134,7 +134,17 @@ function sanitizeServicePageInput(input: ServicePageInput): ServicePageInput {
   return {
     ...input,
     concernsSection: input.concernsSection
-      ? { ...input.concernsSection, description: cleanHtml(input.concernsSection.description) }
+      ? {
+          ...input.concernsSection,
+          description: cleanHtml(input.concernsSection.description),
+          sideCard: input.concernsSection.sideCard
+            ? {
+                ...input.concernsSection.sideCard,
+                text1: cleanHtml(input.concernsSection.sideCard.text1 ?? ""),
+                text2: cleanHtml(input.concernsSection.sideCard.text2 ?? ""),
+              }
+            : input.concernsSection.sideCard,
+        }
       : undefined,
     treatmentsSection: input.treatmentsSection
       ? { ...input.treatmentsSection, description: cleanHtml(input.treatmentsSection.description) }

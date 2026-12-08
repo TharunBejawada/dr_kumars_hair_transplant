@@ -185,8 +185,8 @@ export const serviceConcernsSectionSchema = z.object({
   sideCard: z
     .object({
       image: z.string().max(500).default(""),
-      text1: z.string().trim().max(500).default(""),
-      text2: z.string().trim().max(500).default(""),
+      text1: z.string().trim().max(50_000).default(""),
+      text2: z.string().trim().max(50_000).default(""),
       ctaText: z.string().trim().max(100).default("Consult Our Specialist"),
       ctaLink: z.string().trim().max(300).default("#appointment"),
     })

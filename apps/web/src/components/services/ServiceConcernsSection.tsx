@@ -95,25 +95,33 @@ export default function ServiceConcernsSectionView({
 
                 {/* Paragraphs */}
                 <div className="space-y-3 text-[14px] sm:text-[14.5px] text-gray-700 leading-relaxed">
-                  {sideCard?.text1 && <p>{sideCard.text1}</p>}
-                  {sideCard?.text2 && (
-                    <p>
-                      {sideCard.text2.includes("Dr. Kumar") ? (
-                        <>
-                          <span className="font-semibold text-brand">
-                            At Dr. Kumar’s Skin &amp; Hair Transplant Center
-                          </span>
-                          , patients looking for a{" "}
-                          <span className="font-semibold text-brand">
-                            {categoryLabel.toLowerCase()} specialist in Kondapur, Hyderabad
-                          </span>{" "}
-                          can receive individualised assessment and guidance for different hair loss concerns.
-                        </>
-                      ) : (
-                        sideCard.text2
-                      )}
-                    </p>
-                  )}
+                  {sideCard?.text1 &&
+                    (/<[a-z][\s\S]*>/i.test(sideCard.text1) ? (
+                      <div className="blog-content" dangerouslySetInnerHTML={{ __html: sideCard.text1 }} />
+                    ) : (
+                      <p>{sideCard.text1}</p>
+                    ))}
+                  {sideCard?.text2 &&
+                    (/<[a-z][\s\S]*>/i.test(sideCard.text2) ? (
+                      <div className="blog-content" dangerouslySetInnerHTML={{ __html: sideCard.text2 }} />
+                    ) : (
+                      <p>
+                        {sideCard.text2.includes("Dr. Kumar") ? (
+                          <>
+                            <span className="font-semibold text-brand">
+                              At Dr. Kumar’s Skin &amp; Hair Transplant Center
+                            </span>
+                            , patients looking for a{" "}
+                            <span className="font-semibold text-brand">
+                              {categoryLabel.toLowerCase()} specialist in Kondapur, Hyderabad
+                            </span>{" "}
+                            can receive individualised assessment and guidance for different hair loss concerns.
+                          </>
+                        ) : (
+                          sideCard.text2
+                        )}
+                      </p>
+                    ))}
                 </div>
               </div>
 

@@ -1028,28 +1028,26 @@ export default function ServicePageForm({ page }: { page?: ServicePage }) {
                 </div>
 
                 <div>
-                  <label className="mb-1 block text-[12px] font-semibold text-gray-700">Paragraph 1 Text</label>
-                  <textarea
+                  <label className="mb-1 block text-[12px] font-semibold text-gray-700">Paragraph 1 Text (Rich Text)</label>
+                  <RichTextEditor
                     value={sideCardText1}
-                    onChange={(e) => {
-                      setSideCardText1(e.target.value);
+                    onChange={(html) => {
+                      setSideCardText1(html);
                       setDirty(true);
                     }}
-                    rows={2}
-                    className="w-full rounded border border-gray-300 bg-white px-2.5 py-1.5 text-[13px] outline-none focus:border-brand"
+                    minHeight={110}
                   />
                 </div>
 
                 <div>
-                  <label className="mb-1 block text-[12px] font-semibold text-gray-700">Paragraph 2 Text</label>
-                  <textarea
+                  <label className="mb-1 block text-[12px] font-semibold text-gray-700">Paragraph 2 Text (Rich Text)</label>
+                  <RichTextEditor
                     value={sideCardText2}
-                    onChange={(e) => {
-                      setSideCardText2(e.target.value);
+                    onChange={(html) => {
+                      setSideCardText2(html);
                       setDirty(true);
                     }}
-                    rows={2}
-                    className="w-full rounded border border-gray-300 bg-white px-2.5 py-1.5 text-[13px] outline-none focus:border-brand"
+                    minHeight={110}
                   />
                 </div>
 
@@ -2037,12 +2035,17 @@ export default function ServicePageForm({ page }: { page?: ServicePage }) {
                           <img src={sideCardImage} alt="Specialist" className="h-full w-full object-cover object-top" />
                         </div>
                       )}
-                      {sideCardText1 && <p className="text-[11.5px] text-gray-700 line-clamp-2">{sideCardText1}</p>}
+                      {sideCardText1 && (
+                        <div
+                          className="blog-content text-[11.5px] text-gray-700 line-clamp-2"
+                          dangerouslySetInnerHTML={{ __html: sideCardText1 }}
+                        />
+                      )}
                       {sideCardText2 && (
-                        <p className="text-[11.5px] text-gray-700 line-clamp-2">
-                          <span className="font-semibold text-brand">At Dr. Kumar’s: </span>
-                          {sideCardText2}
-                        </p>
+                        <div
+                          className="blog-content text-[11.5px] text-gray-700 line-clamp-2"
+                          dangerouslySetInnerHTML={{ __html: sideCardText2 }}
+                        />
                       )}
                       <span className="inline-flex items-center justify-center rounded-full bg-brand px-4 py-1.5 text-[11px] font-semibold text-white shadow-xs">
                         {sideCardCtaText || "Consult Our Specialist"}
