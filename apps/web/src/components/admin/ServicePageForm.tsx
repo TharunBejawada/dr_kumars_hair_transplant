@@ -1150,167 +1150,12 @@ export default function ServicePageForm({ page }: { page?: ServicePage }) {
               </div>
             </div>
 
-            {/* Treatment Cards Manager */}
-            <div className="mt-6 border-t border-gray-100 pt-5">
-              <div className="flex items-center justify-between mb-3">
-                <div>
-                  <h3 className="text-[14px] font-bold text-gray-900">
-                    Treatment Cards ({treatmentItems.length} items)
-                  </h3>
-                  <p className="text-[12px] text-gray-500">
-                    Displayed in a responsive 4-column service catalog with photos, descriptions &amp; CTA.
-                  </p>
-                </div>
-                <button
-                  type="button"
-                  onClick={addTreatmentCard}
-                  className="flex items-center gap-1 rounded-lg bg-teal-50 px-3 py-1.5 text-[12px] font-semibold text-teal-700 border border-teal-200 hover:bg-teal-100 transition"
-                >
-                  <FaPlus className="size-3" /> Add Treatment
-                </button>
-              </div>
-
-              <div className="space-y-3.5 max-h-[480px] overflow-y-auto pr-1">
-                {treatmentItems.map((item, idx) => (
-                  <div
-                    key={item.id || idx}
-                    className="rounded-xl border border-gray-200 bg-gray-50/70 p-3.5 transition hover:border-teal-300"
-                  >
-                    <div className="flex flex-col sm:flex-row gap-3 items-start sm:items-center justify-between">
-                      {/* Image Thumbnail & Upload */}
-                      <div className="relative aspect-[16/10] w-28 shrink-0 rounded-lg overflow-hidden border border-gray-300 bg-white shadow-2xs">
-                        {item.image ? (
-                          // eslint-disable-next-line @next/next/no-img-element
-                          <img src={item.image} alt={item.title} className="h-full w-full object-cover" />
-                        ) : (
-                          <div className="flex h-full w-full items-center justify-center text-[10px] text-gray-400">
-                            No image
-                          </div>
-                        )}
-                      </div>
-
-                      <div className="flex-1 w-full space-y-2">
-                        <div className="flex items-center justify-between gap-2">
-                          <input
-                            type="text"
-                            value={item.title}
-                            onChange={(e) => updateTreatmentCard(idx, { title: e.target.value })}
-                            placeholder="Treatment Title"
-                            className="w-full rounded border border-gray-300 bg-white px-2.5 py-1 text-[13.5px] font-bold text-gray-900 outline-none focus:border-brand"
-                          />
-                          <button
-                            type="button"
-                            onClick={() => removeTreatmentCard(idx)}
-                            className="p-1.5 text-gray-400 hover:text-red-600 transition shrink-0"
-                            title="Remove card"
-                          >
-                            <FaTrash className="size-3.5" />
-                          </button>
-                        </div>
-
-                        <textarea
-                          value={item.description}
-                          onChange={(e) => updateTreatmentCard(idx, { description: e.target.value })}
-                          rows={2}
-                          placeholder="Brief description of clinical procedure..."
-                          className="w-full rounded border border-gray-300 bg-white px-2 py-1 text-[12.5px] text-gray-700 outline-none focus:border-brand"
-                        />
-
-                        <div className="flex flex-wrap items-center gap-3 pt-1 text-[12px]">
-                          <label className="cursor-pointer font-semibold text-brand hover:underline inline-flex items-center gap-1">
-                            <FaCloudArrowUp className="size-3" />
-                            <span>{uploadingTreatmentIdx === idx ? "Uploading..." : "Upload Photo"}</span>
-                            <input
-                              type="file"
-                              accept="image/*"
-                              className="hidden"
-                              onChange={(e) => onTreatmentFileSelected(idx, e)}
-                              disabled={uploadingTreatmentIdx === idx}
-                            />
-                          </label>
-
-                          <span className="text-gray-300">·</span>
-
-                          <select
-                            value={item.image}
-                            onChange={(e) => updateTreatmentCard(idx, { image: e.target.value })}
-                            className="text-[11.5px] text-gray-600 bg-transparent border-none outline-none max-w-[150px] truncate cursor-pointer hover:text-gray-900"
-                          >
-                            <option value="">Preset Photo</option>
-                            {TREATMENT_IMAGE_PRESETS.map((p) => (
-                              <option key={p.url} value={p.url}>
-                                {p.label}
-                              </option>
-                            ))}
-                          </select>
-                        </div>
-
-                        {/* Action Button Link & Label ("Know More") */}
-                        <div className="grid grid-cols-1 sm:grid-cols-2 gap-2 pt-2 border-t border-gray-200/80">
-                          <div>
-                            <label className="block text-[11px] font-semibold text-gray-700 mb-0.5">
-                              Action Button Text
-                            </label>
-                            <input
-                              type="text"
-                              value={item.ctaText ?? ""}
-                              onChange={(e) => updateTreatmentCard(idx, { ctaText: e.target.value })}
-                              placeholder="Know More"
-                              className="w-full rounded border border-gray-300 bg-white px-2 py-1 text-[12px] outline-none focus:border-brand"
-                            />
-                          </div>
-                          <div>
-                            <label className="block text-[11px] font-semibold text-gray-700 mb-0.5">
-                              Action Button Link
-                            </label>
-                            <input
-                              type="text"
-                              value={item.ctaLink ?? ""}
-                              onChange={(e) => updateTreatmentCard(idx, { ctaLink: e.target.value })}
-                              placeholder="e.g. #appointment or /services/..."
-                              className="w-full rounded border border-gray-300 bg-white px-2 py-1 text-[12px] font-mono outline-none focus:border-brand"
-                            />
-                          </div>
-                        </div>
-                      </div>
-                    </div>
-                  </div>
-                ))}
-              </div>
-            </div>
-
-            {/* Bottom View More Button Settings */}
-            <div className="mt-5 border-t border-gray-100 pt-4 grid grid-cols-1 sm:grid-cols-2 gap-3">
-              <div>
-                <label className="mb-1 block text-[12px] font-semibold text-gray-700">
-                  Bottom Action Button Text
-                </label>
-                <input
-                  type="text"
-                  value={viewMoreText}
-                  onChange={(e) => {
-                    setViewMoreText(e.target.value);
-                    setDirty(true);
-                  }}
-                  placeholder="View More"
-                  className="w-full rounded border border-gray-300 bg-white px-2.5 py-1.5 text-[13px] outline-none focus:border-brand"
-                />
-              </div>
-              <div>
-                <label className="mb-1 block text-[12px] font-semibold text-gray-700">
-                  Bottom Action Button Link
-                </label>
-                <input
-                  type="text"
-                  value={viewMoreLink}
-                  onChange={(e) => {
-                    setViewMoreLink(e.target.value);
-                    setDirty(true);
-                  }}
-                  placeholder="#appointment"
-                  className="w-full rounded border border-gray-300 bg-white px-2.5 py-1.5 text-[13px] outline-none focus:border-brand"
-                />
-              </div>
+            {/* Dynamic Treatments Info */}
+            <div className="mt-5 rounded-xl border border-teal-100 bg-teal-50/50 p-3.5 text-[12.5px] text-teal-900">
+              <p className="font-semibold">Dynamic Treatments Catalog (4 per row)</p>
+              <p className="mt-0.5 text-teal-800">
+                All published treatments assigned to this service in the <strong>Treatments</strong> section are automatically displayed here, 4 per row.
+              </p>
             </div>
           </section>
 
@@ -2252,51 +2097,10 @@ export default function ServicePageForm({ page }: { page?: ServicePage }) {
                     )}
                   </div>
 
-                  {/* 4-column Treatment Cards Mockup */}
-                  {treatmentItems.length > 0 ? (
-                    <div className="grid grid-cols-2 sm:grid-cols-4 gap-2.5 pt-1">
-                      {treatmentItems.slice(0, 8).map((item) => (
-                        <div
-                          key={item.id}
-                          className="flex flex-col overflow-hidden rounded-xl border border-teal-200/60 bg-white shadow-2xs"
-                        >
-                          <div className="relative aspect-[16/10] w-full bg-gray-50 overflow-hidden flex items-center justify-center">
-                            {item.image && (
-                              // eslint-disable-next-line @next/next/no-img-element
-                              <img src={item.image} alt={item.title} className="h-full w-full object-cover" />
-                            )}
-                          </div>
-                          <div className="p-2 flex flex-1 flex-col justify-between">
-                            <div>
-                              <h5 className="text-[10.5px] font-bold text-brand leading-tight line-clamp-1">
-                                {item.title || "Treatment"}
-                              </h5>
-                              {item.description && (
-                                <p className="text-[9.5px] text-gray-500 mt-1 line-clamp-2 leading-tight">
-                                  {item.description}
-                                </p>
-                              )}
-                            </div>
-                            <span className="mt-2 inline-flex items-center justify-center rounded bg-brand px-2 py-0.5 text-[9px] font-semibold text-white w-fit">
-                              {item.ctaText || "Know More"}
-                            </span>
-                          </div>
-                        </div>
-                      ))}
-                    </div>
-                  ) : (
-                    <p className="text-[11px] text-gray-400 italic py-2 text-center border border-dashed border-gray-200 rounded-lg">
-                      No treatments added yet
-                    </p>
-                  )}
-
-                  {viewMoreText && (
-                    <div className="text-center pt-1">
-                      <span className="inline-flex items-center justify-center rounded-lg bg-brand px-4 py-1.5 text-[11px] font-semibold text-white shadow-2xs">
-                        {viewMoreText}
-                      </span>
-                    </div>
-                  )}
+                  {/* 4-column Dynamic Treatments Info */}
+                  <div className="rounded-lg border border-dashed border-teal-200 bg-teal-50/40 p-3 text-center text-[11px] text-teal-800">
+                    All published treatments for this service are automatically displayed here, 4 per row.
+                  </div>
                 </div>
               )}
 

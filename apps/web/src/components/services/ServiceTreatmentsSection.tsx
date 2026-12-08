@@ -14,23 +14,16 @@ export default function ServiceTreatmentsSectionView({
   serviceCategory,
   dynamicTreatments,
 }: Props) {
-  const dynamicCards = (dynamicTreatments && dynamicTreatments.length > 0)
+  const items = (dynamicTreatments && dynamicTreatments.length > 0)
     ? dynamicTreatments.map((t) => ({
         id: t.id,
         title: t.title,
         description: t.summary,
         image: t.image,
         ctaText: "Know More",
-        ctaLink: `/${t.serviceCategory}/${t.slug}`,
+        ctaLink: `/${t.serviceCategory}/${t.slug}/`,
       }))
     : [];
-
-  const dynamicTitles = new Set(dynamicCards.map((c) => c.title.toLowerCase().trim()));
-  const remainingSeedItems = (treatmentsSection?.items ?? []).filter(
-    (item) => !dynamicTitles.has(item.title.toLowerCase().trim())
-  );
-
-  const items = dynamicCards.length > 0 ? [...dynamicCards, ...remainingSeedItems] : (treatmentsSection?.items ?? []);
 
   if (items.length === 0) {
     return null;
@@ -66,7 +59,7 @@ export default function ServiceTreatmentsSectionView({
           )}
         </div>
 
-        {/* Treatment Cards Grid: 4 columns x 2 rows */}
+        {/* Treatment Cards Grid: 4 columns per row */}
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5 md:gap-6 mt-10 md:mt-12">
           {items.map((item) => (
             <div
@@ -131,19 +124,6 @@ export default function ServiceTreatmentsSectionView({
             </div>
           ))}
         </div>
-
-        {/* Bottom Section Action: View More */}
-        {treatmentsSection?.viewMoreText && (
-          <div className="mt-10 md:mt-12 text-center">
-            <a
-              href={treatmentsSection.viewMoreLink || "#appointment"}
-              onClick={(e) => handleCtaClick(e, treatmentsSection.viewMoreLink)}
-              className="inline-flex items-center justify-center rounded-lg bg-brand px-8 py-3 text-[14.5px] sm:text-[15px] font-semibold text-white shadow-sm transition-all duration-300 hover:bg-brand-2 hover:shadow-md hover:-translate-y-0.5"
-            >
-              {treatmentsSection.viewMoreText}
-            </a>
-          </div>
-        )}
       </div>
     </section>
   );
