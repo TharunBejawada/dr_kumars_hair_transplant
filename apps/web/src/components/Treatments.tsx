@@ -25,21 +25,26 @@ const tabToCategory: Record<TreatmentTab, string> = {
 
 interface TreatmentsProps {
   dynamicTreatments?: Treatment[];
+  initialServices?: { slug: string; serviceCategory: string }[];
 }
 
-export default function Treatments({ dynamicTreatments }: TreatmentsProps) {
+export default function Treatments({ dynamicTreatments, initialServices }: TreatmentsProps) {
   const [active, setActive] = useState<TreatmentTab>("Skin");
   const [allTreatments, setAllTreatments] = useState<Treatment[]>(dynamicTreatments || []);
+  const [services, setServices] = useState<{ slug: string; serviceCategory: string }[]>(initialServices || []);
   const [loading, setLoading] = useState<boolean>(!dynamicTreatments || dynamicTreatments.length === 0);
   const gridRef = useRef<HTMLUListElement>(null);
   const first = useRef(true);
   const data = treatmentTabs[active];
 
-  // Fetch live treatments from API to ensure data matches admin dashboard
+  // Fetch live treatments and service page slugs from API to ensure data matches admin dashboard
   useEffect(() => {
     if (dynamicTreatments && dynamicTreatments.length > 0) {
       setAllTreatments(dynamicTreatments);
       setLoading(false);
+    }
+    if (initialServices && initialServices.length > 0) {
+      setServices(initialServices);
     }
     fetch("/api/treatments", { cache: "no-store" })
       .then((res) => (res.ok ? res.json() : null))
@@ -50,7 +55,15 @@ export default function Treatments({ dynamicTreatments }: TreatmentsProps) {
       })
       .catch(() => {})
       .finally(() => setLoading(false));
-  }, [dynamicTreatments]);
+    fetch("/api/services", { cache: "no-store" })
+      .then((res) => (res.ok ? res.json() : null))
+      .then((data) => {
+        if (data?.pages && Array.isArray(data.pages)) {
+          setServices(data.pages);
+        }
+      })
+      .catch(() => {});
+  }, [dynamicTreatments, initialServices]);
 
   // Header nav ("Hair", "STD"…) can switch the tab.
   useEffect(() => {
@@ -70,12 +83,14 @@ export default function Treatments({ dynamicTreatments }: TreatmentsProps) {
   }, [active]);
 
   const currentCategory = tabToCategory[active];
+  const matchedService = services.find((s) => s.serviceCategory === currentCategory);
+  const activeServiceHref = matchedService?.slug ? `/${matchedService.slug}/` : `${tabToSlug[active]}/`;
   const categoryItems = allTreatments
     .filter((t) => t.serviceCategory === currentCategory && isTreatmentLive(t))
     .map((t) => ({
       name: cleanTreatmentName(t.title),
       image: t.image,
-      href: `/${t.serviceCategory}/${t.slug}`,
+      href: `/${t.serviceCategory}/${t.slug}/`,
     }));
   const displayItems = categoryItems.slice(0, 5);
 
@@ -173,7 +188,7 @@ export default function Treatments({ dynamicTreatments }: TreatmentsProps) {
 
       <div className="mt-[39px] text-center">
         <a
-          href={tabToSlug[active]}
+          href={activeServiceHref}
           target="_blank"
           rel="noopener noreferrer"
           data-reveal="up"

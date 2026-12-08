@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { redirect } from "next/navigation";
+import { permanentRedirect, redirect } from "next/navigation";
 import Link from "next/link";
 import PublicShell from "@/components/PublicShell";
 import ServiceHeroSection from "@/components/services/ServiceHeroSection";
@@ -12,7 +12,7 @@ import ServiceFaqSectionView from "@/components/services/ServiceFaqSection";
 import HomeBlogs from "@/components/HomeBlogs";
 import Appointment from "@/components/Appointment";
 import type { BlogCard } from "@/components/BlogsExplorer";
-import { getServicePageBySlug } from "@/lib/db/services";
+import { getServicePageBySlug, listLiveServicePages } from "@/lib/db/services";
 import { listTreatments } from "@/lib/db/treatments";
 import { listLiveBlogs } from "@/lib/db/blogs";
 import { isServicePageLive, isTreatmentLive, serviceCategories, type Blog } from "@drkumar/shared";
@@ -102,7 +102,17 @@ function matchesDepartmentBlog(blog: Blog, serviceCategory: string, catLabel?: s
 export default async function CategoryDepartmentPage({ params }: Props) {
   const { category } = await params;
   const page = await loadPage(category);
-  if (!page) redirect("/");
+  if (!page) {
+    // If the admin renamed this category's slug (e.g. /hair/ -> /hair-transplant/), redirect cleanly to the updated slug
+    const normCategory = category.toLowerCase();
+    if (!RESERVED_ROUTES.has(normCategory)) {
+      const byCategory = await listLiveServicePages(normCategory).catch(() => []);
+      if (byCategory[0]?.slug) {
+        permanentRedirect(`/${byCategory[0].slug}/`);
+      }
+    }
+    redirect("/");
+  }
 
   const catObj = serviceCategories.find((c) => c.id === page.serviceCategory);
   const categoryTreatments = await listTreatments(page.serviceCategory).catch(() => []);

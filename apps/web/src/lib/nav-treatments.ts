@@ -55,3 +55,21 @@ export const NAV_DEPARTMENTS: NavDepartmentMenu[] = [
     treatments: [],
   },
 ];
+
+export type NavTreatmentEntry = { title: string; slug: string; serviceCategory: string };
+export type NavServiceEntry = { slug: string; serviceCategory: string };
+
+/** Builds department nav menus with live treatments and dynamic service page slugs from DynamoDB. */
+export function buildNavDepartments(
+  dbTreatments?: NavTreatmentEntry[],
+  dbServices?: NavServiceEntry[],
+): NavDepartmentMenu[] {
+  return NAV_DEPARTMENTS.map((dept) => {
+    const svc = (dbServices || []).find((s) => s.serviceCategory === dept.id);
+    const departmentHref = svc?.slug ? `/${svc.slug}/` : `${dept.departmentHref}/`;
+    const items = (dbTreatments || [])
+      .filter((t) => t.serviceCategory === dept.id)
+      .map((t) => ({ name: cleanTreatmentName(t.title), href: `/${t.serviceCategory}/${t.slug}/` }));
+    return { ...dept, departmentHref, treatments: items };
+  });
+}

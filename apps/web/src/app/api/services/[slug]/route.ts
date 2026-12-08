@@ -14,7 +14,7 @@ export async function GET(_req: Request, { params }: { params: Promise<{ slug: s
     }
     return NextResponse.json(
       { page },
-      { headers: { "Cache-Control": "public, s-maxage=60, stale-while-revalidate=300" } },
+      { headers: { "Cache-Control": "no-store, no-cache, must-revalidate" } },
     );
   } catch (e) {
     console.error("public service page failed", e);

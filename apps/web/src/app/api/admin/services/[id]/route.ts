@@ -17,9 +17,15 @@ export const PUT = withAdmin<{ id: string }>(async (req, _s, { params }) => {
     return json({ error: "Validation failed", issues: parsed.error.flatten().fieldErrors }, 400);
   }
   try {
-    const page = await updateServicePage((await params).id, parsed.data);
+    const id = (await params).id;
+    const prev = await getServicePage(id);
+    const page = await updateServicePage(id, parsed.data);
     if (!page) return json({ error: "Service page not found" }, 404);
+    if (prev?.slug && prev.slug !== page.slug) {
+      revalidatePath(`/${prev.slug}`);
+    }
     revalidatePath(`/${page.slug}`);
+    revalidatePath("/");
     revalidatePath("/services");
     return json({ page });
   } catch (e) {

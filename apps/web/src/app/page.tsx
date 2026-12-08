@@ -17,6 +17,7 @@ import ScrollToTop from "@/components/ScrollToTop";
 import type { BlogCard } from "@/components/BlogsExplorer";
 import { clinic } from "@/lib/content";
 import { listTreatments } from "@/lib/db/treatments";
+import { listLiveServicePages } from "@/lib/db/services";
 import { listLiveBlogs } from "@/lib/db/blogs";
 import { displayDate, excerpt } from "@/lib/blog-utils";
 import { isTreatmentLive } from "@drkumar/shared";
@@ -43,17 +44,25 @@ const jsonLd = {
 
 export default async function Home() {
   let initialTreatments: { title: string; slug: string; serviceCategory: string }[] = [];
+  let initialServices: { slug: string; serviceCategory: string }[] = [];
   let allLiveTreatments: import("@drkumar/shared").Treatment[] = [];
   try {
-    const all = await listTreatments();
+    const [all, liveServices] = await Promise.all([
+      listTreatments().catch(() => []),
+      listLiveServicePages().catch(() => []),
+    ]);
     allLiveTreatments = all.filter(isTreatmentLive);
     initialTreatments = allLiveTreatments.map((t) => ({
       title: t.title,
       slug: t.slug,
       serviceCategory: t.serviceCategory,
     }));
+    initialServices = liveServices.map((s) => ({
+      slug: s.slug,
+      serviceCategory: s.serviceCategory,
+    }));
   } catch {
-    // Client Header gracefully falls back to /api/treatments
+    // Client Header gracefully falls back to /api/treatments and /api/services
   }
 
   let latestBlogs: BlogCard[] = [];
@@ -80,11 +89,11 @@ export default async function Home() {
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
       <SmoothScroll />
       <Animations />
-      <Header initialTreatments={initialTreatments} />
+      <Header initialTreatments={initialTreatments} initialServices={initialServices} />
       <main>
         <Hero />
         <About />
-        <Treatments dynamicTreatments={allLiveTreatments} />
+        <Treatments dynamicTreatments={allLiveTreatments} initialServices={initialServices} />
         <Doctor />
         <Conditions />
         <WhyChoose />
@@ -92,7 +101,7 @@ export default async function Home() {
         <Results />
         <Appointment />
       </main>
-      <Footer initialTreatments={initialTreatments} />
+      <Footer initialTreatments={initialTreatments} initialServices={initialServices} />
       <FloatingContact />
       <ConsultationPopup />
       <ScrollToTop />

@@ -6,6 +6,7 @@ import TreatmentHeroCta from "@/components/treatments/TreatmentHeroCta";
 import TreatmentStickyForm from "@/components/treatments/TreatmentStickyForm";
 import TreatmentFaqAccordion from "@/components/treatments/TreatmentFaqAccordion";
 import { getTreatmentBySlug, listTreatments } from "@/lib/db/treatments";
+import { listLiveServicePages } from "@/lib/db/services";
 import { isTreatmentLive, serviceCategories } from "@drkumar/shared";
 import { siteUrl } from "@/lib/blog-utils";
 import { clinic } from "@/lib/content";
@@ -77,7 +78,8 @@ export default async function CategoryTreatmentDetailPage({ params }: Props) {
   }
 
   const catObj = serviceCategories.find((c) => c.id === treatment.serviceCategory);
-  const departmentHref = `/${treatment.serviceCategory}`;
+  const liveServices = await listLiveServicePages(treatment.serviceCategory).catch(() => []);
+  const departmentHref = liveServices[0]?.slug ? `/${liveServices[0].slug}/` : `/${treatment.serviceCategory}/`;
 
   // Load related treatments from the same service category
   const allInCategory = await listTreatments(treatment.serviceCategory).catch(() => []);

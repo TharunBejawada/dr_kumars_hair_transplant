@@ -568,10 +568,11 @@ export default function ServicePageForm({ page }: { page?: ServicePage }) {
         }
       : undefined;
 
+    const cleanSlug = slugify(slug);
     const body = {
       serviceCategory: category,
       title,
-      slug,
+      slug: cleanSlug,
       subtitle,
       image,
       imageAlt,
@@ -719,9 +720,16 @@ export default function ServicePageForm({ page }: { page?: ServicePage }) {
                     value={slug}
                     onChange={(e) => {
                       slugTouched.current = true;
-                      setSlug(slugify(e.target.value));
+                      const next = e.target.value
+                        .toLowerCase()
+                        .replace(/[^a-z0-9-]/g, "-")
+                        .replace(/-+/g, "-")
+                        .replace(/^-+/, "")
+                        .slice(0, 150);
+                      setSlug(next);
                       setDirty(true);
                     }}
+                    onBlur={() => setSlug((s) => slugify(s))}
                     placeholder="e.g. hair"
                     className="w-full bg-transparent pl-1 font-mono text-gray-900 outline-none"
                     required

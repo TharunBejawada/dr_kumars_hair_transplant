@@ -11,7 +11,7 @@ export async function GET(req: Request) {
     const pages = await listLiveServicePages(category);
     return NextResponse.json(
       { pages },
-      { headers: { "Cache-Control": "public, s-maxage=60, stale-while-revalidate=300" } },
+      { headers: { "Cache-Control": "no-store, no-cache, must-revalidate" } },
     );
   } catch (e) {
     console.error("public services list failed", e);

@@ -6,22 +6,12 @@ import { useEffect, useRef, useState } from "react";
 import { usePathname } from "next/navigation";
 import { FaChevronDown, FaChevronRight, FaPhone, FaXmark } from "react-icons/fa6";
 import { clinic } from "@/lib/content";
-import { NAV_DEPARTMENTS, cleanTreatmentName, type NavDepartmentMenu } from "@/lib/nav-treatments";
+import { buildNavDepartments, type NavDepartmentMenu, type NavServiceEntry, type NavTreatmentEntry } from "@/lib/nav-treatments";
 import { scrollToHash, scrollToTop } from "@/lib/scroll";
 
 interface HeaderProps {
-  initialTreatments?: { title: string; slug: string; serviceCategory: string }[];
-}
-
-function buildDepartments(
-  dbTreatments?: { title: string; slug: string; serviceCategory: string }[]
-): NavDepartmentMenu[] {
-  return NAV_DEPARTMENTS.map((dept) => {
-    const items = (dbTreatments || [])
-      .filter((t) => t.serviceCategory === dept.id)
-      .map((t) => ({ name: cleanTreatmentName(t.title), href: `/${t.serviceCategory}/${t.slug}` }));
-    return { ...dept, treatments: items };
-  });
+  initialTreatments?: NavTreatmentEntry[];
+  initialServices?: NavServiceEntry[];
 }
 
 function DepartmentNavItem({
@@ -137,12 +127,12 @@ function DepartmentNavItem({
   );
 }
 
-export default function Header({ initialTreatments }: HeaderProps) {
+export default function Header({ initialTreatments, initialServices }: HeaderProps) {
   const [open, setOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
   const [mobileExpandedCat, setMobileExpandedCat] = useState<string | null>(null);
   const [departments, setDepartments] = useState<NavDepartmentMenu[]>(() =>
-    buildDepartments(initialTreatments)
+    buildNavDepartments(initialTreatments, initialServices)
   );
   const pathname = usePathname();
   const onHome = pathname === "/";
@@ -181,19 +171,20 @@ export default function Header({ initialTreatments }: HeaderProps) {
     return () => window.removeEventListener("scroll", handleScroll);
   }, []);
 
-  // Fetch live treatments dynamically from DynamoDB to ensure data is always fresh
+  // Fetch live treatments and service page slugs dynamically from DynamoDB
   useEffect(() => {
-    if (initialTreatments && initialTreatments.length > 0) {
-      setDepartments(buildDepartments(initialTreatments));
+    if (initialTreatments || initialServices) {
+      setDepartments(buildNavDepartments(initialTreatments, initialServices));
     }
-    fetch("/api/treatments")
-      .then((res) => (res.ok ? res.json() : null))
-      .then((data) => {
-        if (!data?.treatments || !Array.isArray(data.treatments)) return;
-        setDepartments(buildDepartments(data.treatments));
-      })
-      .catch(() => {});
-  }, [initialTreatments]);
+    Promise.all([
+      fetch("/api/treatments", { cache: "no-store" }).then((res) => (res.ok ? res.json() : null)).catch(() => null),
+      fetch("/api/services", { cache: "no-store" }).then((res) => (res.ok ? res.json() : null)).catch(() => null),
+    ]).then(([tData, sData]) => {
+      const nextTreatments = Array.isArray(tData?.treatments) ? tData.treatments : initialTreatments;
+      const nextServices = Array.isArray(sData?.pages) ? sData.pages : initialServices;
+      setDepartments(buildNavDepartments(nextTreatments, nextServices));
+    });
+  }, [initialTreatments, initialServices]);
 
   return (
     <header
