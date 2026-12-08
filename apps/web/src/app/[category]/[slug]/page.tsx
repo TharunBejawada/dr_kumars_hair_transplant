@@ -5,6 +5,7 @@ import PublicShell from "@/components/PublicShell";
 import TreatmentHeroCta from "@/components/treatments/TreatmentHeroCta";
 import TreatmentStickyForm from "@/components/treatments/TreatmentStickyForm";
 import TreatmentFaqAccordion from "@/components/treatments/TreatmentFaqAccordion";
+import Appointment from "@/components/Appointment";
 import { getTreatmentBySlug, listTreatments } from "@/lib/db/treatments";
 import { listLiveServicePages } from "@/lib/db/services";
 import { isTreatmentLive, serviceCategories } from "@drkumar/shared";
@@ -322,6 +323,8 @@ export default async function CategoryTreatmentDetailPage({ params }: Props) {
           </div>
         </div>
       </section>
+
+      <Appointment gapAbove={0} gapBelow={0} />
     </PublicShell>
   );
 }

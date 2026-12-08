@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import PublicShell from "@/components/PublicShell";
 import BlogsExplorer, { type BlogCard } from "@/components/BlogsExplorer";
+import Appointment from "@/components/Appointment";
 import { listLiveBlogsCached } from "@/lib/db/blogs";
 import { displayDate, excerpt, siteUrl } from "@/lib/blog-utils";
 
@@ -33,6 +34,7 @@ export default async function BlogsPage() {
       <section className="mx-auto max-w-[1440px] px-5 py-12 md:px-8 md:py-[60px] xl:px-[110px]">
         <BlogsExplorer blogs={cards} />
       </section>
+      <Appointment gapAbove={0} gapBelow={0} />
     </PublicShell>
   );
 }

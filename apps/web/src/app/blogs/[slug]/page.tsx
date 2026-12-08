@@ -4,6 +4,7 @@ import { redirect } from "next/navigation";
 import PublicShell from "@/components/PublicShell";
 import ShareLinks from "@/components/ShareLinks";
 import ConsultationButton from "@/components/ConsultationButton";
+import Appointment from "@/components/Appointment";
 import { getLiveBlogByUrl, listLiveBlogsCached } from "@/lib/db/blogs";
 import { absoluteUrl, displayDate, excerpt, plainText, siteUrl } from "@/lib/blog-utils";
 
@@ -125,6 +126,8 @@ export default async function BlogPage({ params }: Props) {
           </div>
         </section>
       )}
+
+      <Appointment gapAbove={0} gapBelow={0} />
     </PublicShell>
   );
 }
