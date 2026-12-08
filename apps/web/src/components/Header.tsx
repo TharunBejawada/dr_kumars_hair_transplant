@@ -21,34 +21,14 @@ function DepartmentNavItem({
   dept: NavDepartmentMenu;
   pick: (tab?: string) => void;
 }) {
-  const itemRef = useRef<HTMLLIElement>(null);
-  const listRef = useRef<HTMLUListElement>(null);
-
-  useEffect(() => {
-    const itemEl = itemRef.current;
-    if (!itemEl) return;
-
-    const handleWheel = (e: WheelEvent) => {
-      // 1. Completely isolate wheel scrolling on the menu from the background application
-      e.preventDefault();
-      e.stopPropagation();
-
-      // 2. Smoothly scroll the dropdown treatment list
-      const listEl = listRef.current;
-      if (listEl) {
-        listEl.scrollTop += e.deltaY;
-      }
-    };
-
-    // { passive: false } allows calling e.preventDefault() to block window / Lenis scroll
-    itemEl.addEventListener("wheel", handleWheel, { passive: false });
-    return () => {
-      itemEl.removeEventListener("wheel", handleWheel);
-    };
-  }, []);
+  const useTwoCols = dept.treatments.length > 6;
+  const alignClass =
+    useTwoCols && (dept.id === "dermatology" || dept.id === "std")
+      ? "left-1/2 -translate-x-1/2"
+      : "left-0";
 
   return (
-    <li ref={itemRef} className="relative group py-[11px]">
+    <li className="relative group py-[11px]">
       <div className="flex items-center gap-1.5 cursor-pointer">
         <Link
           href={dept.departmentHref}
@@ -62,30 +42,25 @@ function DepartmentNavItem({
         <FaChevronDown className="size-2.5 text-white/80 transition-transform duration-200 group-hover:rotate-180 group-hover:text-white" />
       </div>
 
-      {/* Dropdown Menu on Hover */}
+      {/* Dropdown Menu on Hover (2 columns when > 6 items, no scroll) */}
       <div
-        data-lenis-prevent
-        data-lenis-prevent-wheel
-        data-lenis-prevent-touch
-        className="invisible opacity-0 translate-y-1 group-hover:visible group-hover:opacity-100 group-hover:translate-y-0 transition-all duration-150 absolute top-full left-0 z-50 pt-0.5 pointer-events-none group-hover:pointer-events-auto"
+        className={`invisible opacity-0 translate-y-1 group-hover:visible group-hover:opacity-100 group-hover:translate-y-0 transition-all duration-150 absolute top-full ${alignClass} z-50 pt-0.5 pointer-events-none group-hover:pointer-events-auto`}
       >
-        <div className="min-w-[220px] w-max max-w-[300px] bg-[#08322e] shadow-2xl border border-[#0d4d46] overflow-hidden flex flex-col">
+        <div
+          className={`${
+            useTwoCols ? "w-[500px] xl:w-[540px]" : "min-w-[240px] w-max max-w-[300px]"
+          } bg-[#08322e] shadow-2xl border border-[#0d4d46] overflow-hidden flex flex-col`}
+        >
           {dept.treatments.length > 0 ? (
             <>
-              <ul
-                ref={listRef}
-                data-lenis-prevent
-                data-lenis-prevent-wheel
-                data-lenis-prevent-touch
-                className="max-h-[410px] min-h-0 flex-1 overflow-y-auto overscroll-contain nav-dropdown-scrollbar divide-y divide-white/20"
-              >
+              <ul className={useTwoCols ? "grid grid-cols-2" : "divide-y divide-white/20"}>
                 {dept.treatments.map((t) => (
-                  <li key={t.href}>
+                  <li key={t.href} className={useTwoCols ? "border-b border-r border-white/15" : undefined}>
                     <Link
                       href={t.href}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="block px-4 py-2.5 text-[14px] font-normal text-white hover:bg-black/25 hover:text-teal-200 transition-colors leading-snug"
+                      className="block h-full px-4 py-2.5 text-[14px] font-normal text-white hover:bg-black/25 hover:text-teal-200 transition-colors leading-snug"
                     >
                       {t.name}
                     </Link>
