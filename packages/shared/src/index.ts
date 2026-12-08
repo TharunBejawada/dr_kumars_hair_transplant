@@ -229,7 +229,7 @@ export const serviceAssessmentSectionSchema = z.object({
   description: z.string().max(100_000).default(""),
   factorsLead: z.string().trim().max(200).default("Several factors influence treatment selection:"),
   factors: z.array(factorItemSchema).default([]),
-  note: z.string().trim().max(1500).default(""),
+  note: z.string().trim().max(50_000).default(""),
   image: z.string().max(500).default("/images/scalp-examination.webp"),
   imageAlt: z.string().trim().max(200).default("Scalp examination and evaluation"),
   ctaText: z.string().trim().max(60).default(""),
@@ -243,7 +243,7 @@ export const serviceDoctorSectionSchema = z.object({
   name: z.string().trim().min(1, "Doctor name is required").max(120).default("Dr. Ashok Kumar"),
   designation: z.string().trim().max(150).default("Dermatologist | Hair Transplant Specialist"),
   experience: z.string().trim().max(100).default("13+ Years of Experience"),
-  bioParagraphs: z.array(z.string().trim().max(1000)).default([
+  bioParagraphs: z.array(z.string().trim().max(50_000)).default([
     "Dr. Ashok Kumar is an experienced dermatologist specialising in hair loss management, hair transplantation, and scalp conditions.",
     "His expertise includes FUE and DHI hair transplantation, PRP and GFC treatments, and facial hair restoration. He focuses on accurate diagnosis, personalised treatment planning, patient safety, and natural-looking hair restoration.",
     "For individuals searching for a hair transplant specialist in Kondapur, Hyderabad, Dr. Ashok Kumar provides consultation and treatment planning based on hair loss patterns, donor hair availability, and individual restoration goals.",
@@ -267,7 +267,7 @@ export type ServiceContentSection = z.infer<typeof serviceContentSectionSchema>;
 export const serviceFaqItemSchema = z.object({
   id: z.string().default(() => Math.random().toString(36).slice(2, 9)),
   question: z.string().trim().min(1, "Question is required").max(300),
-  answer: z.string().trim().min(1, "Answer is required").max(2500),
+  answer: z.string().trim().min(1, "Answer is required").max(50_000),
 });
 export type ServiceFaqItem = z.infer<typeof serviceFaqItemSchema>;
 

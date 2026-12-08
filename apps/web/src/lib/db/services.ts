@@ -140,7 +140,26 @@ function sanitizeServicePageInput(input: ServicePageInput): ServicePageInput {
       ? { ...input.treatmentsSection, description: cleanHtml(input.treatmentsSection.description) }
       : undefined,
     assessmentSection: input.assessmentSection
-      ? { ...input.assessmentSection, description: cleanHtml(input.assessmentSection.description) }
+      ? {
+          ...input.assessmentSection,
+          description: cleanHtml(input.assessmentSection.description),
+          note: cleanHtml(input.assessmentSection.note ?? ""),
+        }
+      : undefined,
+    doctorSection: input.doctorSection
+      ? {
+          ...input.doctorSection,
+          bioParagraphs: (input.doctorSection.bioParagraphs ?? []).map((p) => cleanHtml(p)),
+        }
+      : undefined,
+    faqSection: input.faqSection
+      ? {
+          ...input.faqSection,
+          items: (input.faqSection.items ?? []).map((f) => ({
+            ...f,
+            answer: cleanHtml(f.answer ?? ""),
+          })),
+        }
       : undefined,
     contentSections: sanitizedContentSections,
   };

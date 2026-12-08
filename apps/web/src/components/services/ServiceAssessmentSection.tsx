@@ -110,9 +110,16 @@ export default function ServiceAssessmentSectionView({ section }: Props) {
 
             {/* Closing Clinical Recommendation / Doctor Note */}
             {section.note && (
-              <p className="text-[12.5px] sm:text-[13px] text-gray-600 mt-4 leading-relaxed pt-2">
-                {renderFormattedNote(section.note)}
-              </p>
+              /<[a-z][\s\S]*>/i.test(section.note) ? (
+                <div
+                  className="blog-content text-[12.5px] sm:text-[13px] text-gray-600 mt-4 leading-relaxed pt-2"
+                  dangerouslySetInnerHTML={{ __html: section.note }}
+                />
+              ) : (
+                <p className="text-[12.5px] sm:text-[13px] text-gray-600 mt-4 leading-relaxed pt-2">
+                  {renderFormattedNote(section.note)}
+                </p>
+              )
             )}
 
             {/* Optional CTA Button */}

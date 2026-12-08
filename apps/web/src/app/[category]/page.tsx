@@ -16,7 +16,7 @@ import { getServicePageBySlug, listLiveServicePages } from "@/lib/db/services";
 import { listTreatments } from "@/lib/db/treatments";
 import { listLiveBlogs } from "@/lib/db/blogs";
 import { isServicePageLive, isTreatmentLive, serviceCategories, type Blog } from "@drkumar/shared";
-import { displayDate, excerpt, siteUrl } from "@/lib/blog-utils";
+import { displayDate, excerpt, plainText, siteUrl } from "@/lib/blog-utils";
 import { clinic } from "@/lib/content";
 
 export const dynamic = "force-dynamic";
@@ -166,7 +166,7 @@ export default async function CategoryDepartmentPage({ params }: Props) {
             name: f.question,
             acceptedAnswer: {
               "@type": "Answer",
-              text: f.answer,
+              text: plainText(f.answer),
             },
           })),
         }

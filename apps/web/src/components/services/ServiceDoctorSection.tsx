@@ -75,9 +75,17 @@ export default function ServiceDoctorSectionView({ section }: Props) {
 
             {/* Bio Paragraphs */}
             <div className="mt-4 space-y-3 text-[13.5px] sm:text-[14.5px] text-gray-700 leading-relaxed">
-              {bioParagraphs.map((para, idx) => (
-                <p key={idx}>{para}</p>
-              ))}
+              {bioParagraphs.map((para, idx) =>
+                /<[a-z][\s\S]*>/i.test(para) ? (
+                  <div
+                    key={idx}
+                    className="blog-content space-y-3"
+                    dangerouslySetInnerHTML={{ __html: para }}
+                  />
+                ) : (
+                  <p key={idx}>{para}</p>
+                )
+              )}
             </div>
 
             {/* Action CTA Button */}

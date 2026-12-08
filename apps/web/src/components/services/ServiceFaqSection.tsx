@@ -75,9 +75,10 @@ export default function ServiceFaqSectionView({ section }: Props) {
 
                 {/* Answer body: Rendered smoothly when expanded */}
                 {isOpen && (
-                  <div className="mt-3 pt-2.5 border-t border-teal-600/70 text-[12.5px] sm:text-[13.5px] text-teal-50/95 leading-relaxed font-normal">
-                    <p>{item.answer}</p>
-                  </div>
+                  <div
+                    className="blog-content mt-3 pt-2.5 border-t border-teal-600/70 text-[12.5px] sm:text-[13.5px] text-teal-50/95 leading-relaxed font-normal [&_a]:text-white [&_a]:underline [&_strong]:text-white [&_h2]:text-white [&_h3]:text-white"
+                    dangerouslySetInnerHTML={{ __html: item.answer }}
+                  />
                 )}
               </div>
             );

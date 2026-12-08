@@ -137,9 +137,12 @@ export default function ServicePageForm({ page }: { page?: ServicePage }) {
   const [doctorName, setDoctorName] = useState(initDoctor?.name ?? "");
   const [doctorDesignation, setDoctorDesignation] = useState(initDoctor?.designation ?? "");
   const [doctorExperience, setDoctorExperience] = useState(initDoctor?.experience ?? "");
-  const [doctorBioText, setDoctorBioText] = useState(
-    initDoctor?.bioParagraphs && initDoctor.bioParagraphs.length > 0 ? initDoctor.bioParagraphs.join("\n\n") : ""
-  );
+  const [doctorBioText, setDoctorBioText] = useState(() => {
+    if (!initDoctor?.bioParagraphs || initDoctor.bioParagraphs.length === 0) return "";
+    return initDoctor.bioParagraphs
+      .map((p) => (/<[a-z][\s\S]*>/i.test(p) ? p : `<p>${p}</p>`))
+      .join("");
+  });
   const [doctorImage, setDoctorImage] = useState(initDoctor?.image ?? "");
   const [doctorImageAlt, setDoctorImageAlt] = useState(initDoctor?.imageAlt ?? "");
   const [doctorCtaText, setDoctorCtaText] = useState(initDoctor?.ctaText ?? "");
@@ -540,10 +543,7 @@ export default function ServicePageForm({ page }: { page?: ServicePage }) {
           name: doctorName.trim(),
           designation: doctorDesignation.trim(),
           experience: doctorExperience.trim(),
-          bioParagraphs: doctorBioText
-            .split("\n\n")
-            .map((p) => p.trim())
-            .filter((p) => p.length > 0),
+          bioParagraphs: doctorBioText.trim() ? [doctorBioText.trim()] : [],
           image: doctorImage,
           imageAlt: doctorImageAlt.trim(),
           ctaText: doctorCtaText.trim(),
@@ -1343,17 +1343,15 @@ export default function ServicePageForm({ page }: { page?: ServicePage }) {
               {/* Clinical Note / Doctor Summary */}
               <div>
                 <label className="mb-1 block text-[13px] font-semibold text-gray-700">
-                  Clinical Recommendation Note
+                  Clinical Recommendation Note (Rich Text)
                 </label>
-                <textarea
+                <RichTextEditor
                   value={assessmentNote}
-                  onChange={(e) => {
-                    setAssessmentNote(e.target.value);
+                  onChange={(html) => {
+                    setAssessmentNote(html);
                     setDirty(true);
                   }}
-                  rows={3}
-                  placeholder="At Dr. Kumar’s Skin & Hair Transplant Center, we assess these factors..."
-                  className="w-full rounded-lg border border-gray-300 bg-white px-3 py-2 text-[13px] outline-none focus:border-brand leading-relaxed"
+                  minHeight={120}
                 />
               </div>
 
@@ -1533,17 +1531,15 @@ export default function ServicePageForm({ page }: { page?: ServicePage }) {
               {/* Bio Paragraphs */}
               <div>
                 <label className="mb-1 block text-[13px] font-semibold text-gray-700">
-                  Doctor Clinical Bio (Separate paragraphs with an empty line)
+                  Doctor Clinical Bio (Rich Text)
                 </label>
-                <textarea
+                <RichTextEditor
                   value={doctorBioText}
-                  onChange={(e) => {
-                    setDoctorBioText(e.target.value);
+                  onChange={(html) => {
+                    setDoctorBioText(html);
                     setDirty(true);
                   }}
-                  rows={6}
-                  placeholder="Enter detailed bio paragraphs..."
-                  className="w-full rounded-lg border border-gray-300 bg-white px-3 py-2 text-[13px] outline-none focus:border-brand leading-relaxed"
+                  minHeight={160}
                 />
               </div>
 
@@ -1793,12 +1789,10 @@ export default function ServicePageForm({ page }: { page?: ServicePage }) {
                         </button>
                       </div>
 
-                      <textarea
+                      <RichTextEditor
                         value={item.answer}
-                        onChange={(e) => updateFaqItem(idx, { answer: e.target.value })}
-                        rows={2}
-                        placeholder="Enter clinical answer and recommendations..."
-                        className="w-full rounded border border-gray-300 bg-white px-2.5 py-1 text-[12.5px] text-gray-700 outline-none focus:border-brand"
+                        onChange={(html) => updateFaqItem(idx, { answer: html })}
+                        minHeight={110}
                       />
                     </div>
                   ))}
@@ -2217,9 +2211,10 @@ export default function ServicePageForm({ page }: { page?: ServicePage }) {
                       </div>
 
                       {doctorBioText && (
-                        <p className="text-[10.5px] text-gray-600 line-clamp-3 leading-relaxed">
-                          {doctorBioText.split("\n\n")[0]}
-                        </p>
+                        <div
+                          className="blog-content text-[10.5px] text-gray-600 line-clamp-3 leading-relaxed"
+                          dangerouslySetInnerHTML={{ __html: doctorBioText }}
+                        />
                       )}
 
                       {doctorCtaText && (
@@ -2312,9 +2307,10 @@ export default function ServicePageForm({ page }: { page?: ServicePage }) {
                               </span>
                             </div>
                             {isOpen && (
-                              <p className="mt-1.5 pt-1.5 border-t border-teal-600 text-[10px] text-teal-50 leading-relaxed">
-                                {item.answer || "Answer"}
-                              </p>
+                              <div
+                                className="blog-content mt-1.5 pt-1.5 border-t border-teal-600 text-[10px] text-teal-50 leading-relaxed [&_a]:text-white [&_strong]:text-white"
+                                dangerouslySetInnerHTML={{ __html: item.answer || "<p>Answer</p>" }}
+                              />
                             )}
                           </div>
                         );
