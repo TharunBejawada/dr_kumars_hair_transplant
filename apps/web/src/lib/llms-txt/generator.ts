@@ -1,8 +1,18 @@
 import type { LlmsTxtConfig, LlmsTxtLink, LlmsTxtSection } from "@drkumar/shared";
 
-import { siteUrl } from "../blog-utils";
+import { DEFAULT_SITE_URL, siteUrl } from "../blog-utils";
 
-const DEFAULT_BASE_URL = siteUrl;
+const LOCAL_OR_PREVIEW_HOST = /localhost|127\.0\.0\.1|amplifyapp\.com|www\.drkumarshairtransplant\.com/i;
+
+export function sanitizeLlmsBaseUrl(url?: string): string {
+  const candidate = (url || "").trim().replace(/\/+$/, "");
+  if (candidate && !LOCAL_OR_PREVIEW_HOST.test(candidate)) {
+    return candidate;
+  }
+  return LOCAL_OR_PREVIEW_HOST.test(siteUrl) ? DEFAULT_SITE_URL : siteUrl;
+}
+
+const DEFAULT_BASE_URL = sanitizeLlmsBaseUrl(siteUrl);
 
 /** Resolves link URL against baseUrl if link is a relative path. */
 export function resolveLinkUrl(url: string, baseUrl: string): string {
@@ -42,7 +52,7 @@ function formatLinkItem(link: LlmsTxtLink, baseUrl: string): string {
  * Filters strictly to links where `inLlmsTxt === true`.
  */
 export function renderLlmsTxt(config: LlmsTxtConfig): string {
-  const baseUrl = config.baseUrl || DEFAULT_BASE_URL;
+  const baseUrl = sanitizeLlmsBaseUrl(config.baseUrl);
   const parts: string[] = [];
 
   // 1. Title

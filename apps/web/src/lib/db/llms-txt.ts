@@ -11,6 +11,7 @@ import { db } from "../dynamo";
 import {
   getDefaultLlmsConfig,
   renderLlmsTxt,
+  sanitizeLlmsBaseUrl,
 } from "../llms-txt/generator";
 import { listTreatments } from "./treatments";
 import { listLiveServicePages } from "./services";
@@ -106,7 +107,7 @@ export async function getDynamicLlmsConfig(
             summary: parsed.data.summary || baseConfig.summary,
             systemInstructions:
               parsed.data.systemInstructions || baseConfig.systemInstructions,
-            baseUrl: parsed.data.baseUrl || baseConfig.baseUrl,
+            baseUrl: sanitizeLlmsBaseUrl(parsed.data.baseUrl),
           };
         }
       }
@@ -247,6 +248,7 @@ export async function saveLlmsConfig(
   const now = new Date().toISOString();
   const parsed = llmsTxtConfigSchema.parse({
     ...input,
+    baseUrl: sanitizeLlmsBaseUrl(input.baseUrl),
     id: CONFIG_ID,
     updatedAt: now,
   });
