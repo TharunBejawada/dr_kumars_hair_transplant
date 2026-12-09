@@ -1,6 +1,7 @@
 import type { Metadata, Viewport } from "next";
 import { Poppins } from "next/font/google";
 import "./globals.css";
+import { siteUrl } from "@/lib/blog-utils";
 
 const poppins = Poppins({
   subsets: ["latin"],
@@ -9,7 +10,6 @@ const poppins = Poppins({
   display: "swap",
 });
 
-const siteUrl = process.env.NEXT_PUBLIC_SITE_URL ?? "https://www.drkumarshairtransplant.com";
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),

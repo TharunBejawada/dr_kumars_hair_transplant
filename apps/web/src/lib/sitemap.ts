@@ -1,4 +1,7 @@
-export const SITEMAP_SITE_URL = "https://drkumarshairtransplant.com";
+import { siteUrl } from "./blog-utils";
+
+/** All sitemap URLs use the shared site address (see blog-utils.ts). */
+export const SITEMAP_SITE_URL = siteUrl;
 
 export interface SitemapIndexEntry {
   loc: string;
