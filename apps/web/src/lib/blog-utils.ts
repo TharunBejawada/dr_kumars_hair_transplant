@@ -1,7 +1,8 @@
 import type { Blog } from "@drkumar/shared";
 
-const SITE = process.env.NEXT_PUBLIC_SITE_URL ?? "https://www.drkumarshairtransplant.com";
-export const siteUrl = SITE.replace(/\/$/, "");
+/** The public site address. Single source of truth: set NEXT_PUBLIC_SITE_URL to override (e.g. for staging). */
+export const DEFAULT_SITE_URL = "https://drkumarshairtransplant.com";
+export const siteUrl = (process.env.NEXT_PUBLIC_SITE_URL || DEFAULT_SITE_URL).trim().replace(/\/+$/, "");
 
 const stripTags = (html: string) =>
   html.replace(/<[^>]*>/g, " ").replace(/&nbsp;/g, " ").replace(/&amp;/g, "&").replace(/&lt;/g, "<").replace(/&gt;/g, ">").replace(/&quot;/g, '"').replace(/&#39;/g, "'").replace(/\s+/g, " ").trim();

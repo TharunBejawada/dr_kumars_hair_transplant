@@ -1,6 +1,8 @@
 import type { LlmsTxtConfig, LlmsTxtLink, LlmsTxtSection } from "@drkumar/shared";
 
-const DEFAULT_BASE_URL = "https://drkumarshairtransplant.com";
+import { siteUrl } from "../blog-utils";
+
+const DEFAULT_BASE_URL = siteUrl;
 
 /** Resolves link URL against baseUrl if link is a relative path. */
 export function resolveLinkUrl(url: string, baseUrl: string): string {
@@ -92,8 +94,8 @@ export function renderLlmsTxt(config: LlmsTxtConfig): string {
  * Static entries strictly restricted to: Home, About Us, Doctor, and Contact Us.
  * Services, Treatments, and Blogs are loaded dynamically from the database.
  */
-export function getDefaultLlmsConfig(siteUrl?: string): LlmsTxtConfig {
-  const base = siteUrl || process.env.NEXT_PUBLIC_SITE_URL || DEFAULT_BASE_URL;
+export function getDefaultLlmsConfig(siteUrlOverride?: string): LlmsTxtConfig {
+  const base = siteUrlOverride || DEFAULT_BASE_URL;
 
   return {
     id: "config-llms-txt",
