@@ -6,12 +6,14 @@ import { type ServiceTreatmentsSection, type Treatment } from "@drkumar/shared";
 interface Props {
   treatmentsSection?: ServiceTreatmentsSection;
   serviceCategory?: string;
+  serviceSlug?: string;
   dynamicTreatments?: Treatment[];
 }
 
 export default function ServiceTreatmentsSectionView({
   treatmentsSection,
   serviceCategory,
+  serviceSlug,
   dynamicTreatments,
 }: Props) {
   const items = (dynamicTreatments && dynamicTreatments.length > 0)
@@ -21,7 +23,7 @@ export default function ServiceTreatmentsSectionView({
         description: t.summary,
         image: t.image,
         ctaText: "Know More",
-        ctaLink: `/${t.serviceCategory}/${t.slug}/`,
+        ctaLink: `/${serviceSlug || t.serviceCategory}/${t.slug}/`,
       }))
     : [];
 

@@ -84,13 +84,14 @@ export default function Treatments({ dynamicTreatments, initialServices }: Treat
 
   const currentCategory = tabToCategory[active];
   const matchedService = services.find((s) => s.serviceCategory === currentCategory);
+  const activePrefix = matchedService?.slug || currentCategory;
   const activeServiceHref = matchedService?.slug ? `/${matchedService.slug}/` : `${tabToSlug[active]}/`;
   const categoryItems = allTreatments
     .filter((t) => t.serviceCategory === currentCategory && isTreatmentLive(t))
     .map((t) => ({
       name: cleanTreatmentName(t.title),
       image: t.image,
-      href: `/${t.serviceCategory}/${t.slug}/`,
+      href: `/${activePrefix}/${t.slug}/`,
     }));
   const displayItems = categoryItems.slice(0, 5);
 

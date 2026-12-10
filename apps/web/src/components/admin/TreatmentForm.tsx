@@ -15,6 +15,7 @@ import {
   serviceCategories,
 } from "@drkumar/shared";
 import { slugify } from "@/lib/ist";
+import { buildTreatmentPath, getServicePrefix, type NavServiceEntry } from "@/lib/nav-treatments";
 import { uploadImage } from "@/lib/upload-client";
 import RichTextEditor from "./RichTextEditor";
 import { useToast } from "./Toast";
@@ -75,7 +76,13 @@ const SERVICE_PRESETS = [
   },
 ];
 
-export default function TreatmentForm({ treatment }: { treatment?: Treatment }) {
+export default function TreatmentForm({
+  treatment,
+  services = [],
+}: {
+  treatment?: Treatment;
+  services?: NavServiceEntry[];
+}) {
   const router = useRouter();
   const toast = useToast();
   const isNavigatingRef = useRef(false);
@@ -365,7 +372,7 @@ export default function TreatmentForm({ treatment }: { treatment?: Treatment }) 
         <div className="flex items-center gap-3">
           {treatment?.slug && (
             <a
-              href={`/${serviceCategory}/${slug}`}
+              href={buildTreatmentPath({ serviceCategory, slug }, services)}
               target="_blank"
               rel="noopener noreferrer"
               className="inline-flex items-center gap-1.5 rounded-lg border border-teal-200 bg-teal-50 px-3.5 py-2 text-[13px] font-semibold text-teal-800 transition hover:bg-teal-100"
@@ -1013,7 +1020,7 @@ export default function TreatmentForm({ treatment }: { treatment?: Treatment }) 
 
                 <div className="pt-2 flex items-center justify-between border-t border-gray-100">
                   <span className="text-[11px] font-mono text-gray-400">
-                    /{serviceCategory}/{slug || "slug"}
+                    /{getServicePrefix(serviceCategory, services)}/{slug || "slug"}
                   </span>
                   <span className="rounded-lg bg-brand px-3 py-1 text-[11px] font-semibold text-white">
                     Know More

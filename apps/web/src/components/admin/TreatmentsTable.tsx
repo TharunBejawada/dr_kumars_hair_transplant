@@ -9,6 +9,7 @@ import {
   type ServiceCategoryId,
   serviceCategories,
 } from "@drkumar/shared";
+import { buildTreatmentPath, type NavServiceEntry } from "@/lib/nav-treatments";
 import { useConfirm } from "./Confirm";
 import { useToast } from "./Toast";
 import {
@@ -34,7 +35,13 @@ const categoryBadgeColors: Record<ServiceCategoryId, string> = {
   std: "bg-amber-50 text-amber-800 ring-1 ring-amber-600/25 border-amber-200",
 };
 
-export default function TreatmentsTable({ initial }: { initial: Treatment[] }) {
+export default function TreatmentsTable({
+  initial,
+  services = [],
+}: {
+  initial: Treatment[];
+  services?: NavServiceEntry[];
+}) {
   const toast = useToast();
   const confirm = useConfirm();
   const [treatments, setTreatments] = useState<Treatment[]>(initial);
@@ -245,7 +252,7 @@ export default function TreatmentsTable({ initial }: { initial: Treatment[] }) {
                               {t.title}
                             </Link>
                             <span className="block text-[11px] font-mono text-gray-400">
-                              /{t.serviceCategory}/{t.slug}
+                              {buildTreatmentPath(t, services, false)}
                             </span>
                             {t.summary && (
                               <p className="text-[12px] text-gray-500 line-clamp-1 mt-0.5 max-w-md">
@@ -286,7 +293,7 @@ export default function TreatmentsTable({ initial }: { initial: Treatment[] }) {
                       <td className="py-3.5 px-4 text-right whitespace-nowrap">
                         <div className="inline-flex items-center gap-1.5">
                           <a
-                            href={`/${t.serviceCategory}/${t.slug}`}
+                            href={buildTreatmentPath(t, services)}
                             target="_blank"
                             rel="noopener noreferrer"
                             className="inline-flex size-8 items-center justify-center rounded-lg border border-gray-200 bg-white text-gray-600 hover:bg-teal-50 hover:text-teal-700 hover:border-teal-200 transition shadow-2xs"

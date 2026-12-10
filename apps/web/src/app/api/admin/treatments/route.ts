@@ -1,5 +1,6 @@
 import { treatmentInputSchema } from "@drkumar/shared";
 import { json, withAdmin } from "@/lib/auth/api";
+import { listLiveServicePages } from "@/lib/db/services";
 import {
   createTreatment,
   listTreatments,
@@ -26,7 +27,11 @@ export const POST = withAdmin(async (req) => {
   }
   try {
     const treatment = await createTreatment(parsed.data);
+    const liveServices = await listLiveServicePages(treatment.serviceCategory).catch(() => []);
+    const servicePrefix = liveServices[0]?.slug || treatment.serviceCategory;
     revalidatePath("/admin/treatments");
+    revalidatePath(`/${servicePrefix}/${treatment.slug}`);
+    revalidatePath(`/${servicePrefix}`);
     revalidatePath(`/${treatment.serviceCategory}/${treatment.slug}`);
     revalidatePath(`/${treatment.serviceCategory}`);
     revalidatePath("/services");

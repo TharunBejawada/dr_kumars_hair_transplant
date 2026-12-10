@@ -133,10 +133,16 @@ export async function getDynamicLlmsConfig(
   };
 
   const sections: LlmsTxtSection[] = [staticHospitalSection];
+  const serviceSlugByCategory = new Map<string, string>();
 
   // 3. Dynamic Services from DB
   try {
     const liveServices = await listLiveServicePages();
+    for (const s of liveServices) {
+      if (!serviceSlugByCategory.has(s.serviceCategory)) {
+        serviceSlugByCategory.set(s.serviceCategory, s.slug);
+      }
+    }
     if (liveServices.length > 0) {
       const serviceLinks: LlmsTxtLink[] = liveServices.map((s) => ({
         id: `sync-dept-${s.id || s.slug}`,
@@ -171,7 +177,7 @@ export async function getDynamicLlmsConfig(
       const treatmentLinks: LlmsTxtLink[] = liveTreatments.map((t) => ({
         id: `sync-trt-${t.id || t.slug}`,
         title: t.title,
-        url: `/${t.serviceCategory}/${t.slug}`,
+        url: `/${serviceSlugByCategory.get(t.serviceCategory) || t.serviceCategory}/${t.slug}`,
         description:
           t.summary ||
           t.metaDescription ||

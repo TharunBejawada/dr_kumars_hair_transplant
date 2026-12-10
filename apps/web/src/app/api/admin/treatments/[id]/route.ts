@@ -1,5 +1,6 @@
 import { treatmentInputSchema } from "@drkumar/shared";
 import { json, withAdmin } from "@/lib/auth/api";
+import { listLiveServicePages } from "@/lib/db/services";
 import {
   deleteTreatment,
   getTreatment,
@@ -26,7 +27,11 @@ export const PUT = withAdmin<{ id: string }>(async (req, _s, { params }) => {
   try {
     const treatment = await updateTreatment((await params).id, parsed.data);
     if (!treatment) return json({ error: "Treatment not found" }, 404);
+    const liveServices = await listLiveServicePages(treatment.serviceCategory).catch(() => []);
+    const servicePrefix = liveServices[0]?.slug || treatment.serviceCategory;
     revalidatePath("/admin/treatments");
+    revalidatePath(`/${servicePrefix}/${treatment.slug}`);
+    revalidatePath(`/${servicePrefix}`);
     revalidatePath(`/${treatment.serviceCategory}/${treatment.slug}`);
     revalidatePath(`/${treatment.serviceCategory}`);
     revalidatePath("/services");
@@ -49,6 +54,10 @@ export const DELETE = withAdmin<{ id: string }>(async (_req, _s, { params }) => 
   await deleteTreatment(id);
   revalidatePath("/admin/treatments");
   if (existing?.slug) {
+    const liveServices = await listLiveServicePages(existing.serviceCategory).catch(() => []);
+    const servicePrefix = liveServices[0]?.slug || existing.serviceCategory;
+    revalidatePath(`/${servicePrefix}/${existing.slug}`);
+    revalidatePath(`/${servicePrefix}`);
     revalidatePath(`/${existing.serviceCategory}/${existing.slug}`);
     revalidatePath(`/${existing.serviceCategory}`);
   }

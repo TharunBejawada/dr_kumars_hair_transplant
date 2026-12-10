@@ -44,7 +44,9 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
         .map((k) => k.trim())
         .filter(Boolean)
     : undefined;
-  const url = `${siteUrl}/${treatment.serviceCategory}/${treatment.slug}/`;
+  const liveServices = await listLiveServicePages(treatment.serviceCategory).catch(() => []);
+  const servicePrefix = liveServices[0]?.slug || treatment.serviceCategory;
+  const url = `${siteUrl}/${servicePrefix}/${treatment.slug}/`;
 
   return {
     title: `${title} | ${clinic.name}`,
@@ -73,14 +75,15 @@ export default async function CategoryTreatmentDetailPage({ params }: Props) {
   const treatment = await loadTreatment(slug);
   if (!treatment) redirect("/");
 
-  // If accessed with wrong department prefix, permanently redirect to canonical URL
-  if (treatment.serviceCategory.toLowerCase() !== category.toLowerCase()) {
-    permanentRedirect(`/${treatment.serviceCategory}/${treatment.slug}`);
-  }
-
   const catObj = serviceCategories.find((c) => c.id === treatment.serviceCategory);
   const liveServices = await listLiveServicePages(treatment.serviceCategory).catch(() => []);
-  const departmentHref = liveServices[0]?.slug ? `/${liveServices[0].slug}/` : `/${treatment.serviceCategory}/`;
+  const servicePrefix = liveServices[0]?.slug || treatment.serviceCategory;
+  const departmentHref = `/${servicePrefix}/`;
+
+  // If accessed with legacy category or wrong department prefix, permanently redirect to canonical service-slug URL
+  if (servicePrefix.toLowerCase() !== category.toLowerCase()) {
+    permanentRedirect(`/${servicePrefix}/${treatment.slug}/`);
+  }
 
   // Load related treatments from the same service category
   const allInCategory = await listTreatments(treatment.serviceCategory).catch(() => []);
@@ -93,7 +96,7 @@ export default async function CategoryTreatmentDetailPage({ params }: Props) {
     "@type": "MedicalProcedure",
     name: treatment.title,
     description: treatment.summary,
-    url: `${siteUrl}/${treatment.serviceCategory}/${treatment.slug}/`,
+    url: `${siteUrl}/${servicePrefix}/${treatment.slug}/`,
     image: treatment.image
       ? treatment.image.startsWith("http")
         ? treatment.image
@@ -282,7 +285,7 @@ export default async function CategoryTreatmentDetailPage({ params }: Props) {
                     {relatedTreatments.map((item) => (
                       <li key={item.id} className="py-2.5 first:pt-1 last:pb-0">
                         <Link
-                          href={`/${item.serviceCategory}/${item.slug}`}
+                          href={`/${servicePrefix}/${item.slug}/`}
                           target="_blank"
                           rel="noopener noreferrer"
                           className="group flex items-center justify-between gap-3 text-gray-700 hover:text-brand transition"

@@ -195,6 +195,7 @@ export default async function CategoryDepartmentPage({ params }: Props) {
         <ServiceTreatmentsSectionView
           treatmentsSection={page.treatmentsSection}
           serviceCategory={page.serviceCategory}
+          serviceSlug={page.slug}
           dynamicTreatments={liveTreatments}
         />
       )}

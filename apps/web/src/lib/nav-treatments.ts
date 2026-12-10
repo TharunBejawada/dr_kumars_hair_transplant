@@ -59,6 +59,25 @@ export const NAV_DEPARTMENTS: NavDepartmentMenu[] = [
 export type NavTreatmentEntry = { title: string; slug: string; serviceCategory: string };
 export type NavServiceEntry = { slug: string; serviceCategory: string };
 
+/** Resolves the public URL prefix for a service category (prefers live service page slug). */
+export function getServicePrefix(
+  serviceCategory: string,
+  services?: readonly NavServiceEntry[],
+): string {
+  const matched = services?.find((s) => s.serviceCategory === serviceCategory);
+  return matched?.slug || serviceCategory;
+}
+
+/** Builds the public treatment path using the parent service's slug as prefix. */
+export function buildTreatmentPath(
+  treatment: Pick<NavTreatmentEntry, "serviceCategory" | "slug">,
+  services?: readonly NavServiceEntry[],
+  trailingSlash = true,
+): string {
+  const prefix = getServicePrefix(treatment.serviceCategory, services);
+  return `/${prefix}/${treatment.slug}${trailingSlash ? "/" : ""}`;
+}
+
 /** Builds department nav menus with live treatments and dynamic service page slugs from DynamoDB. */
 export function buildNavDepartments(
   dbTreatments?: NavTreatmentEntry[],
@@ -66,10 +85,11 @@ export function buildNavDepartments(
 ): NavDepartmentMenu[] {
   return NAV_DEPARTMENTS.map((dept) => {
     const svc = (dbServices || []).find((s) => s.serviceCategory === dept.id);
-    const departmentHref = svc?.slug ? `/${svc.slug}/` : `${dept.departmentHref}/`;
+    const prefix = svc?.slug || dept.id;
+    const departmentHref = `/${prefix}/`;
     const items = (dbTreatments || [])
       .filter((t) => t.serviceCategory === dept.id)
-      .map((t) => ({ name: cleanTreatmentName(t.title), href: `/${t.serviceCategory}/${t.slug}/` }));
+      .map((t) => ({ name: cleanTreatmentName(t.title), href: `/${prefix}/${t.slug}/` }));
     return { ...dept, departmentHref, treatments: items };
   });
 }

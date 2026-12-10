@@ -91,8 +91,10 @@ export async function GET(_req: Request, { params }: { params: Promise<{ slug: s
     });
   }
 
+  const servicePrefix = services[0]?.slug || targetCategory;
+
   for (const t of treatments) {
-    const loc = `${SITEMAP_SITE_URL}/${t.serviceCategory}/${t.slug}/`;
+    const loc = `${SITEMAP_SITE_URL}/${servicePrefix}/${t.slug}/`;
     if (!seen.has(loc)) {
       seen.add(loc);
       urls.push({

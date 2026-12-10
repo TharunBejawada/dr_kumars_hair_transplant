@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { listLiveServicePages } from "@/lib/db/services";
 import { listTreatments } from "@/lib/db/treatments";
 import TreatmentsTable from "@/components/admin/TreatmentsTable";
 import { FaPlus } from "react-icons/fa6";
@@ -7,7 +8,11 @@ export const dynamic = "force-dynamic";
 export const revalidate = 0;
 
 export default async function TreatmentsAdminPage() {
-  const treatments = await listTreatments();
+  const [treatments, liveServices] = await Promise.all([
+    listTreatments(),
+    listLiveServicePages().catch(() => []),
+  ]);
+  const services = liveServices.map((s) => ({ slug: s.slug, serviceCategory: s.serviceCategory }));
 
   return (
     <div className="mx-auto max-w-[1240px]">
@@ -27,7 +32,7 @@ export default async function TreatmentsAdminPage() {
         </Link>
       </div>
 
-      <TreatmentsTable initial={treatments} />
+      <TreatmentsTable initial={treatments} services={services} />
     </div>
   );
 }
