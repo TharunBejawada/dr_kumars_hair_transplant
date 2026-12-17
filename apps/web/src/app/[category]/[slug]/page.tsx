@@ -11,6 +11,7 @@ import { getTreatmentBySlug, listTreatments } from "@/lib/db/treatments";
 import { listLiveServicePages } from "@/lib/db/services";
 import { isTreatmentLive, serviceCategories } from "@drkumar/shared";
 import { siteUrl } from "@/lib/blog-utils";
+import { cleanTreatmentName } from "@/lib/nav-treatments";
 import { clinic } from "@/lib/content";
 import { FaChevronRight, FaNotesMedical } from "react-icons/fa6";
 
@@ -165,7 +166,7 @@ export default async function CategoryTreatmentDetailPage({ params }: Props) {
             items={[
               { label: "Home", href: "/" },
               { label: catObj?.label || treatment.serviceCategory, href: departmentHref },
-              { label: treatment.title },
+              { label: cleanTreatmentName(treatment.title) },
             ]}
             className="mb-4 sm:mb-5"
           />
