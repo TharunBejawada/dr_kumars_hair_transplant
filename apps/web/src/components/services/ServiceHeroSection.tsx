@@ -4,6 +4,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { FaCalendarDays } from "react-icons/fa6";
 import { type ServicePage, serviceCategories } from "@drkumar/shared";
+import Breadcrumbs from "@/components/Breadcrumbs";
 
 export default function ServiceHeroSection({ page }: { page: ServicePage }) {
   const catObj = serviceCategories.find((c) => c.id === page.serviceCategory);
@@ -41,13 +42,13 @@ export default function ServiceHeroSection({ page }: { page: ServicePage }) {
       {/* Content Container (z-20) */}
       <div className="relative z-20 mx-auto w-full max-w-[1440px] px-5 sm:px-8 xl:px-[110px] py-10 md:py-14">
         {/* Breadcrumb navigation */}
-        <nav aria-label="Breadcrumbs" className="mb-4 sm:mb-6 flex items-center gap-2 text-[13px] text-gray-600">
-          <Link href="/" className="hover:text-brand transition">
-            Home
-          </Link>
-          <span>/</span>
-          <span className="text-gray-800 font-medium">{catObj?.label || page.serviceCategory}</span>
-        </nav>
+        <Breadcrumbs
+          items={[
+            { label: "Home", href: "/" },
+            { label: catObj?.label || page.title },
+          ]}
+          className="mb-4 sm:mb-6"
+        />
 
         {/* Text & Action on the Left */}
         <div className="max-w-xl lg:max-w-2xl space-y-4 md:space-y-5">

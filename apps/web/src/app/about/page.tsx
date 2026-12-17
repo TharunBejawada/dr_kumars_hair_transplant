@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Image from "next/image";
 import PublicShell from "@/components/PublicShell";
+import Breadcrumbs from "@/components/Breadcrumbs";
 import Appointment from "@/components/Appointment";
 import ConsultationButton from "@/components/ConsultationButton";
 import { clinic } from "@/lib/content";
@@ -36,6 +37,10 @@ export default function AboutPage() {
       <section className="relative mt-[19px] overflow-hidden bg-[#fefaf3] lg:h-[458px]">
         <Image src="/images/about/banner.webp" alt="" fill priority sizes="100vw" className="object-cover object-[75%_center]" aria-hidden />
         <div className={`${pad} relative flex h-full flex-col justify-center py-10 lg:block lg:py-0`}>
+          <Breadcrumbs
+            items={[{ label: "Home", href: "/" }, { label: "About Us" }]}
+            className="mb-3 lg:mb-0 lg:absolute lg:left-[124px] lg:top-[36px]"
+          />
           <h1 className="max-w-[445px] text-[30px] font-semibold leading-[40px] tracking-[0.4px] text-brand-2 md:text-[38px] md:leading-[54px] lg:absolute lg:left-[124px] lg:top-[82px]">
             Expert Dermatology &amp; Hair Restoration Care You Can Trust
           </h1>

@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { redirect } from "next/navigation";
 import PublicShell from "@/components/PublicShell";
+import Breadcrumbs from "@/components/Breadcrumbs";
 import ShareLinks from "@/components/ShareLinks";
 import ConsultationButton from "@/components/ConsultationButton";
 import Appointment from "@/components/Appointment";
@@ -64,9 +65,13 @@ export default async function BlogPage({ params }: Props) {
       {faqLd && <script type="application/ld+json" dangerouslySetInnerHTML={ld(faqLd)} />}
 
       <article className="mx-auto max-w-[900px] px-5 pb-12 pt-10 md:px-8 md:pt-[60px]">
-        <nav aria-label="Breadcrumb" className="text-[14px] text-gray-500">
-          <Link href="/" className="hover:text-brand">Home</Link> / <Link href="/blogs" className="hover:text-brand">Blog</Link>
-        </nav>
+        <Breadcrumbs
+          items={[
+            { label: "Home", href: "/" },
+            { label: "Blogs", href: "/blogs/" },
+            { label: blog.blogTitle },
+          ]}
+        />
         {blog.categories.length > 0 && (
           <div className="mt-5 flex flex-wrap gap-2">{blog.categories.map((c) => <span key={c} className="rounded-full bg-brand/10 px-3 py-0.5 text-[12px] font-semibold text-brand">{c}</span>)}</div>
         )}

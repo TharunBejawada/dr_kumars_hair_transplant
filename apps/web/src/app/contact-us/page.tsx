@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Image from "next/image";
 import PublicShell from "@/components/PublicShell";
+import Breadcrumbs from "@/components/Breadcrumbs";
 import ContactUsForm from "@/components/ContactUsForm";
 import { clinic } from "@/lib/content";
 import { siteUrl } from "@/lib/blog-utils";
@@ -33,6 +34,10 @@ export default function ContactUsPage() {
           <div className="grid grid-cols-1 items-center gap-10 lg:grid-cols-12 lg:gap-12">
             {/* Left Column: Heading & Form */}
             <div className="lg:col-span-6">
+              <Breadcrumbs
+                items={[{ label: "Home", href: "/" }, { label: "Contact Us" }]}
+                className="mb-3"
+              />
               <h1 className="text-[32px] font-bold leading-tight tracking-tight text-[#111827] sm:text-[38px] md:text-[42px]">
                 Contact Us
               </h1>

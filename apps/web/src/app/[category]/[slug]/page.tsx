@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { permanentRedirect, redirect } from "next/navigation";
 import Link from "next/link";
 import PublicShell from "@/components/PublicShell";
+import Breadcrumbs from "@/components/Breadcrumbs";
 import TreatmentHeroCta from "@/components/treatments/TreatmentHeroCta";
 import TreatmentStickyForm from "@/components/treatments/TreatmentStickyForm";
 import TreatmentFaqAccordion from "@/components/treatments/TreatmentFaqAccordion";
@@ -160,19 +161,14 @@ export default async function CategoryTreatmentDetailPage({ params }: Props) {
       <section className="relative overflow-hidden bg-gradient-to-b from-[#e8f8f5] via-[#f4fbf9] to-white border-b border-teal-100/60 pt-8 pb-10 md:py-14">
         <div className="mx-auto max-w-[1440px] px-5 sm:px-8 xl:px-[110px]">
           {/* Breadcrumbs: Clean route with no 'department' or 'treatments' prefix */}
-          <nav aria-label="Breadcrumbs" className="mb-5 flex flex-wrap items-center gap-2 text-[13px] text-gray-500">
-            <Link href="/" className="hover:text-brand transition">
-              Home
-            </Link>
-            <span>/</span>
-            <Link href={departmentHref} className="hover:text-brand transition">
-              {catObj?.label || treatment.serviceCategory}
-            </Link>
-            <span>/</span>
-            <span className="text-gray-900 font-semibold truncate max-w-xs sm:max-w-md">
-              {treatment.title}
-            </span>
-          </nav>
+          <Breadcrumbs
+            items={[
+              { label: "Home", href: "/" },
+              { label: catObj?.label || treatment.serviceCategory, href: departmentHref },
+              { label: treatment.title },
+            ]}
+            className="mb-4 sm:mb-5"
+          />
 
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">
             {/* Left Column: Heading, Summary & CTA */}
